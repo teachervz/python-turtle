@@ -204,6 +204,82 @@ h2{font-size:56px;font-weight:800;color:var(--p900);line-height:1.15}
 
 
 
+
+
+/* ==========================================================
+   📐 ربط بالرياضيات
+   ========================================================== */
+.ml{flex:1;display:grid;grid-template-columns:1fr 540px;gap:30px;min-height:0}
+.ml-side{display:flex;flex-direction:column;gap:16px;min-height:0}
+.ml-q{background:linear-gradient(135deg,var(--p800),var(--p500));color:#fff;border-radius:24px;padding:18px 26px;font-size:30px;font-weight:800;line-height:1.45;box-shadow:var(--shadow)}
+.ml-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ml-opts .opt{font-size:30px;padding:12px 20px;min-height:0}
+.ml-steps{display:flex;flex-direction:column;gap:10px}
+.ml-step{background:#fff;border-radius:18px;padding:10px 20px;font-size:25px;font-weight:700;color:var(--ink);box-shadow:var(--shadow);border-inline-start:7px solid var(--mint);opacity:0;transform:translateY(14px);transition:.45s}
+.ml-step.show{opacity:1;transform:none}
+.ml-step b{color:var(--p700);font-weight:900}
+.ml-step b.m{color:#0D9488}
+.ml-fig{background:#fff;border-radius:28px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.ml-fig-h{padding:12px 20px;background:var(--p50);border-bottom:2px solid var(--p100);font-weight:900;color:var(--p800);font-size:23px}
+.ml-fig svg{flex:1;width:100%;min-height:0}
+.ml-fig .ext{opacity:0;transition:opacity .6s}
+.ml.solved .ml-fig .ext{opacity:1}
+.ml-fig-f{display:flex;gap:16px;justify-content:center;padding:12px;font-size:21px;font-weight:800}
+.ml-fig-f span{display:flex;align-items:center;gap:8px}
+.ml-fig-f i{width:18px;height:18px;border-radius:5px;display:inline-block}
+
+
+/* ==========================================================
+   🔗 صِلي الأمر بالشرح
+   ========================================================== */
+.mt-top{display:flex;align-items:center;gap:16px}
+.mt-top .intro{flex:1}
+.mt-score{font-size:25px;font-weight:800;color:var(--p800);background:#fff;padding:8px 22px;border-radius:999px;box-shadow:var(--shadow);white-space:nowrap}
+.mt-score b{color:var(--mint);font-size:28px}
+.mt{flex:1;position:relative;display:grid;grid-template-columns:1fr 200px 1fr;min-height:0}
+.mt-col{display:flex;flex-direction:column;gap:10px;justify-content:center;position:relative;z-index:2}
+.mt-i{--c:var(--p500);position:relative;display:flex;align-items:center;gap:14px;background:#fff;border:3px solid var(--p100);border-radius:20px;padding:8px 22px;
+  box-shadow:var(--shadow);cursor:pointer;transition:transform .2s,border-color .2s,background .2s;height:68px;text-align:right}
+.mt-i:hover{transform:translateY(-3px);border-color:var(--p300)}
+.mt-i::after{content:'';position:absolute;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:#fff;border:4px solid var(--p300);transition:.2s}
+.mt-cmds .mt-i::after{left:-12px}
+.mt-descs .mt-i::after{right:-12px}
+.mt-cmds .mt-i{direction:ltr;justify-content:flex-start;font-family:var(--mono);font-size:24px;font-weight:700;color:var(--ink);background:var(--code);color:#E9E4FF;border-color:var(--code2)}
+.mt-cmds .mt-i .k{color:#FFC857}
+.mt-cmds .mt-i .s{color:#7CF5D8}
+.mt-descs .mt-i{font-size:26px;font-weight:800;color:var(--ink)}
+.mt-i.sel{border-color:var(--p500);transform:scale(1.03);box-shadow:0 0 0 6px var(--p200)}
+.mt-i.sel::after{background:var(--p500);border-color:var(--p500)}
+.mt-i.ok{border-color:var(--c);cursor:default}
+.mt-i.ok::after{background:var(--c);border-color:var(--c)}
+.mt-descs .mt-i.ok{background:color-mix(in srgb,var(--c) 12%,#fff)}
+.mt-i.bad{animation:shake .45s;border-color:var(--bad)}
+.mt-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+.mt-svg path{fill:none;stroke-width:6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:fxDraw .5s ease forwards}
+.mt-svg path.bad{stroke:var(--bad);stroke-dasharray:10 10;animation:none;stroke-dashoffset:0}
+.mt-bar{display:flex;gap:14px;justify-content:center}
+
+/* ==========================================================
+   📝 الاختبار (تقويم تكويني / ختامي)
+   ========================================================== */
+.qz{flex:1;display:flex;flex-direction:column;gap:18px;min-height:0}
+.qz-top{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.qz-dots{display:flex;gap:10px}
+.qz-dots i{width:44px;height:12px;border-radius:999px;background:var(--p200);transition:.3s}
+.qz-dots i.now{background:var(--p400)}
+.qz-dots i.done{background:var(--mint)}
+.qz-score{font-size:25px;font-weight:800;color:var(--muted);background:#fff;padding:6px 22px;border-radius:999px;box-shadow:var(--shadow)}
+.qz-score b{color:var(--p700)}
+.qz-stage{flex:1;display:flex;flex-direction:column;gap:20px;justify-content:center;min-height:0}
+.qz-in{animation:rise .5s}
+.qz-opts .opt{min-height:96px}
+.qz-opts .opt .ltr{font-family:var(--mono);font-size:30px}
+.qz-end{margin:auto;display:flex;flex-direction:column;align-items:center;gap:18px;background:#fff;border-radius:32px;padding:40px 70px;box-shadow:var(--shadow);animation:pop-in .5s}
+.qz-stars{font-size:90px;line-height:1}
+.qz-res{font-size:38px;font-weight:800;color:var(--p900)}
+.qz-res b{color:var(--mint);font-size:48px}
+.qz-msg{font-size:30px;font-weight:700;color:var(--muted)}
+
 /* ==========================================================
    🧰 لوحة دوال الرسم
    ========================================================== */
@@ -842,11 +918,13 @@ miniTurtle.left(90)
 miniTurtle.forward(70)` },
 
   /* 12) سؤال المثلث */
-  { type:'mcq', chip:'❓ استراتيجية الأسئلة', title:'قبل أن نرسم المثلث…', anim:'zoom',
-    question:'لرسم مثلث متطابق الأضلاع، كم درجة تدور السلحفاة في كل مرة؟',
-    options:[ {icon:'📐', text:'60 درجة'}, {icon:'🟩', text:'90 درجة'}, {icon:'🔺', text:'120 درجة'}, {icon:'↩️', text:'180 درجة'} ],
-    answer:2,
-    explain:'السلحفاة تدور بالزاوية الخارجية: 360 ÷ 3 = 120 درجة (وللمربع 360 ÷ 4 = 90).' },
+  { type:'mathLink', chip:'📐 ربط بالرياضيات', title:'ربط بالرياضيات: زاوية دوران السلحفاة', anim:'zoom',
+    question:'تعلّمنا في الرياضيات أن زوايا المثلث متطابق الأضلاع متساوية… فكم درجة تدور السلحفاة عند كل رأس؟',
+    options:['60 درجة','90 درجة','120 درجة','180 درجة'], answer:2,
+    steps:[ 'مجموع زوايا المثلث = <b>180°</b> ← كل زاوية داخلية = 180 ÷ 3 = <b>60°</b>',
+            'السلحفاة لا تدور بالزاوية الداخلية بل <b>بالزاوية الخارجية</b>',
+            'الزاوية الخارجية = 180° − 60° = <b class="m">120°</b>',
+            'تحقّق: مجموع الدورانات دورة كاملة 360° ← 360 ÷ 3 = <b class="m">120°</b>' ] },
 
   /* 13) رسم مثلث */
   { type:'turtle', chip:'🔺 رسم مثلث', title:'رسم مثلث متطابق الأضلاع', anim:'slide',
@@ -873,6 +951,35 @@ miniTurtle.shape("turtle")
 miniTurtle.color("green")
 miniTurtle.shapesize(2)
 miniTurtle.circle(50)` },
+
+  /* 🧠 سؤال مهارات عليا */
+  { type:'tps', chip:'🧠 سؤال مهارات عليا', title:'تحدٍّ: كيف نرسم خلية النحل؟ 🐝', anim:'zoom', icon:'🐝',
+    task:'خلية النحل على شكل <b>سداسي منتظم</b> (6 أضلاع متساوية). اعتمادًا على ما تعلّمتِه في المربع والمثلث: <b>استنتجي</b> زاوية الدوران وعدد التكرارات، ثم اكتبي الأوامر.',
+    phases:[ {emoji:'🤔', name:'فكّري', desc:'وحدكِ: ما العلاقة بين عدد الأضلاع والزاوية؟', seconds:60},
+             {emoji:'👭', name:'زاوجي', desc:'قارني إجابتكِ مع زميلتكِ', seconds:60},
+             {emoji:'📣', name:'شاركي', desc:'اعرضا الحل على الفصل', seconds:60} ],
+    answerTitle:'🧠 الحل المقترح',
+    answer:[ 'المربع: 360 ÷ 4 = 90 درجة • المثلث: 360 ÷ 3 = 120 درجة', 'إذن السداسي: 360 ÷ 6 = <b>60 درجة</b>', 'نكرر <span class="ltr">forward(80)</span> ثم <span class="ltr">left(60)</span> <b>6 مرات</b>' ] },
+
+  { type:'turtle', chip:'🧠 تحقّقي من إجابتكِ', title:'خلية النحل: سداسي منتظم 🐝', anim:'slide',
+    task:'شغّلي الكود ▶ لتتأكدي من استنتاجكِ: 6 أضلاع والدوران <b>60 درجة</b> في كل مرة',
+    file:'hexagon.py', lineDelay:400,
+    code:`from turtle import*
+t=Turtle()
+t.color("orange")
+t.pensize(4)
+t.forward(80)
+t.left(60)
+t.forward(80)
+t.left(60)
+t.forward(80)
+t.left(60)
+t.forward(80)
+t.left(60)
+t.forward(80)
+t.left(60)
+t.forward(80)
+t.left(60)` },
 
   /* 15) كتابة نص */
   { type:'turtle', chip:'🔤 كتابة نص', title:'كتابة نص على الشاشة', anim:'slide',
@@ -918,82 +1025,87 @@ t.hideturtle()
 t.pencolor("blue")
 t.write("هذا مربع", align="left", font=("calibri", 12))` },
 
-  /* 19) تدريب 1 */
-  { type:'tf', chip:'🔗 تدريب 1', title:'صلي الأمر بشرحه… صح أم خطأ؟', anim:'slide',
-    items:[
-      { text:'<span class="ltr">miniTurtle.color("green")</span> يحدد لون السلحفاة.', answer:true, fix:'صحيح ✔' },
-      { text:'<span class="ltr">miniTurtle.hideturtle()</span> يخفي السلحفاة.', answer:true, fix:'صحيح ✔' },
-      { text:'<span class="ltr">miniTurtle.shapesize(2)</span> يحدد حجم القلم للرسم.', answer:false, fix:'خطأ: shapesize يحدد حجم السلحفاة.' },
-      { text:'<span class="ltr">miniTurtle.pensize(4)</span> يحدد حجم القلم للرسم.', answer:true, fix:'صحيح ✔' },
-      { text:'<span class="ltr">penup()</span> ترفع القلم فتتحرك السلحفاة دون رسم.', answer:true, fix:'صحيح ✔' },
-      { text:'<span class="ltr">left(90)</span> تحرّك السلحفاة 90 بكسل لليسار.', answer:false, fix:'خطأ: تدوّرها 90 درجة لليسار.' }
+  /* 📝 تقويم تكويني */
+  { type:'quiz', chip:'📝 تقويم تكويني', title:'نتأكّد من فهمنا 🔎', anim:'zoom',
+    questions:[
+      { q:'أي أمر يجعل السلحفاة <b>تتحرك دون أن ترسم</b>؟',
+        options:['<span class="ltr">pendown()</span>','<span class="ltr">penup()</span>','<span class="ltr">hideturtle()</span>','<span class="ltr">forward()</span>'], answer:1,
+        explain:'<span class="ltr">penup()</span> ترفع القلم، و <span class="ltr">pendown()</span> تخفضه للرسم.' },
+      { q:'أي دالة نستخدمها لتغيير <b>حجم</b> السلحفاة؟',
+        options:['<span class="ltr">shape()</span>','<span class="ltr">color()</span>','<span class="ltr">shapesize()</span>','<span class="ltr">pensize()</span>'], answer:2,
+        explain:'<span class="ltr">shapesize(2)</span> تكبّر السلحفاة، أما <span class="ltr">pensize()</span> فتحدد حجم القلم.' },
+      { q:'لرسم مربع، كم مرة نكرّر <span class="ltr">forward(70)</span> و <span class="ltr">left(90)</span>؟',
+        options:['مرتين','3 مرات','4 مرات','6 مرات'], answer:2,
+        explain:'للمربع 4 أضلاع، والدوران 360 ÷ 4 = 90 درجة.' }
     ] },
 
-  /* 20) تدريب 2 */
-  { type:'turtle', chip:'🎨 تدريب 2', title:'ارسمي أشكالًا خاصة بكِ', anim:'zoom',
-    task:'استخدمي <span class="ltr">forward()  backward()  left()  right()</span> مع قيم من اختياركِ ✏️ (جرّبي النجمة أولًا ⭐)',
-    file:'my_shape.py',
-    code:`from turtle import*
-t=Turtle()
-t.color("orange")
-t.pensize(3)
-t.forward(200)
-t.right(144)
-t.forward(200)
-t.right(144)
-t.forward(200)
-t.right(144)
-t.forward(200)
-t.right(144)
-t.forward(200)` },
+  /* 19) تدريب 1 */
+  { type:'match', chip:'🔗 تدريب 1', title:'صِلي الأمر بالشرح المناسب', anim:'slide',
+    intro:'اضغطي على <b>الأمر</b> ثم على <b>الشرح</b> المناسب له لتوصيلهما ✏️',
+    pairs:[
+      { cmd:'miniTurtle.pensize(4)',     desc:'يحدد حجم القلم للرسم.' },
+      { cmd:'miniTurtle.color("green")', desc:'يحدد لون السلحفاة.' },
+      { cmd:'miniTurtle.shapesize(2)',   desc:'يحدد حجم السلحفاة.' },
+      { cmd:'miniTurtle.hideturtle()',   desc:'يخفي السلحفاة.' },
+      { cmd:'miniTurtle.penup()',        desc:'يرفع القلم فتتحرك السلحفاة دون رسم.' },
+      { cmd:'miniTurtle.left(90)',       desc:'يدوّر السلحفاة 90 درجة إلى اليسار.' }
+    ],
+    order:[1, 3, 2, 0, 5, 4] },
 
-  /* 21) تدريب 3 */
-  { type:'turtle', chip:'🤖 تدريب 3', title:'ادمجي الأشكال لرسم وجه الروبوت', anim:'slide',
-    task:'ادمجي بين الأشكال التي تعلّمتِها في الدرس (مربع + دائرتان + خط + مستطيل) لرسم الشكل 🤖',
-    file:'robot.py',
+  /* 🇸🇦 ربط بالوطن */
+  { type:'turtle', chip:'🇸🇦 ربط بالوطن', title:'نرسم لوحة لوطننا 💚', anim:'zoom',
+    task:'📜 <b>المادة 34</b> من النظام الأساسي للحكم: «الدفاع عن العقيدة الإسلامية، والمجتمع، والوطن، <b>واجب على كل مواطن</b>» 💚 — لنعبّر عن حبّنا لوطننا بما تعلّمناه (مستطيل + تعبئة + نص + خط)',
+    file:'watani.py', lineDelay:250,
     code:`from turtle import*
 t=Turtle()
 t.color("green")
-# الوجه: مربع
+t.fillcolor("green")
 t.penup()
-t.goto(-80, -80)
+t.goto(-185, -90)
 t.pendown()
-t.forward(160)
+t.begin_fill()
+t.forward(370)
 t.left(90)
-t.forward(160)
+t.forward(180)
 t.left(90)
-t.forward(160)
+t.forward(370)
 t.left(90)
-t.forward(160)
-t.left(90)
-# العينان: دائرتان
+t.forward(180)
+t.end_fill()
 t.penup()
-t.goto(-40, 30)
-t.pendown()
-t.circle(15)
-t.penup()
-t.goto(40, 30)
-t.pendown()
-t.circle(15)
-# الأنف: خط
-t.penup()
-t.goto(0, 20)
-t.right(90)
-t.pendown()
-t.forward(40)
-# الفم: مستطيل
-t.penup()
-t.goto(-40, -50)
+t.goto(0, 15)
+t.pencolor("white")
+t.write("السعودية خط أحمر", align="center", font=("calibri", 16))
+t.goto(-130, -25)
 t.left(90)
+t.pencolor("red")
+t.pensize(5)
 t.pendown()
-t.forward(80)
-t.left(90)
-t.forward(15)
-t.left(90)
-t.forward(80)
-t.left(90)
-t.forward(15)
+t.forward(260)
 t.hideturtle()` },
+
+  /* 🏁 تقويم ختامي */
+  { type:'quiz', chip:'🏁 تقويم ختامي', title:'التقويم الختامي 🏆', anim:'slide',
+    questions:[
+      { q:'لاستيراد نموذج السلحفاة نكتب:',
+        options:['<span class="ltr">import python</span>','<span class="ltr">from turtle import*</span>','<span class="ltr">turtle.start()</span>','<span class="ltr">print(turtle)</span>'], answer:1,
+        explain:'<span class="ltr">from turtle import*</span> يستورد نموذج السلحفاة (turtle module).' },
+      { q:'الموضع الافتراضي للسلحفاة هو:',
+        options:['أعلى يسار النافذة','<span class="ltr">(100 , 100)</span>','<span class="ltr">(0 , 0)</span> منتصف النافذة','أسفل النافذة'], answer:2,
+        explain:'تُحدَّد وضعية السلحفاة بإحداثيات (x , y)، والموضع الافتراضي (0 , 0) منتصف النافذة.' },
+      { q:'لرسم مثلث متطابق الأضلاع تدور السلحفاة في كل مرة:',
+        options:['60 درجة','90 درجة','120 درجة','180 درجة'], answer:2,
+        explain:'360 ÷ 3 = 120 درجة.' },
+      { q:'ماذا يرسم الأمر <span class="ltr">circle(50)</span>؟',
+        options:['دائرة نصف قطرها 50','مربع طول ضلعه 50','خط طوله 50','دائرة قطرها 100 بكسل… وتختفي'], answer:0,
+        explain:'نحدد <b>نصف قطر</b> الدائرة داخل القوسين.' },
+      { q:'أي دالة تغيّر <b>لون النص</b> الذي نكتبه بـ <span class="ltr">write()</span>؟',
+        options:['<span class="ltr">shape()</span>','<span class="ltr">pencolor()</span>','<span class="ltr">shapesize()</span>','<span class="ltr">goto()</span>'], answer:1,
+        explain:'<span class="ltr">pencolor()</span> لون القلم، وبه يتغيّر لون النص.' },
+      { q:'لحذف ما رسمته السلحفاة حتى الآن نستخدم:',
+        options:['<span class="ltr">hideturtle()</span>','<span class="ltr">penup()</span>','<span class="ltr">reset()</span>','<span class="ltr">backward()</span>'], answer:2,
+        explain:'<span class="ltr">turtle.reset()</span> تحذف ما رسمته السلحفاة.' }
+    ] },
 
   /* 24) التقييم الفوري */
   { type:'rating', chip:'⚡ التقييم الفوري', title:'كيف كان فهمكِ اليوم؟', anim:'slide',
@@ -1289,6 +1401,160 @@ const RENDER = {
     b.append(w);
   },
 
+
+  /* ---------- 📐 ربط بالرياضيات: الزاوية الداخلية والخارجية ---------- */
+  mathLink(b, c) {
+    const L = ['أ', 'ب', 'ج', 'د'];
+    b.innerHTML = `<div class="ml">
+      <div class="ml-side">
+        <div class="ml-q rv">📐 ${c.question}</div>
+        <div class="ml-opts rv">${c.options.map((o, i) => `<button class="opt" data-i="${i}"><span class="ol">${L[i]}</span><span>${o}</span></button>`).join('')}</div>
+        <div class="ml-steps">${c.steps.map(t => `<div class="ml-step">${t}</div>`).join('')}</div>
+      </div>
+      <div class="ml-fig rv"><div class="ml-fig-h">🔺 مثلث متطابق الأضلاع</div>
+        <svg viewBox="40 62 318 210" preserveAspectRatio="xMidYMid meet">
+          <polygon points="60,250 260,250 160,76.8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M88 250 A28 28 0 0 0 74 225.8" fill="none" stroke="#7C3AED" stroke-width="3"/>
+          <path d="M232 250 A28 28 0 0 1 246 225.8" fill="none" stroke="#7C3AED" stroke-width="3"/>
+          <path d="M146 101 A28 28 0 0 0 174 101" fill="none" stroke="#7C3AED" stroke-width="3"/>
+          <text x="108" y="240" text-anchor="middle" font-size="17" font-weight="800" fill="#6D28D9" font-family="JetBrains Mono,monospace">60°</text>
+          <text x="212" y="240" text-anchor="middle" font-size="17" font-weight="800" fill="#6D28D9" font-family="JetBrains Mono,monospace">60°</text>
+          <text x="160" y="136" text-anchor="middle" font-size="17" font-weight="800" fill="#6D28D9" font-family="JetBrains Mono,monospace">60°</text>
+          <g class="ext">
+            <line x1="260" y1="250" x2="345" y2="250" stroke="#0D9488" stroke-width="3" stroke-dasharray="7 6"/>
+            <path d="M310 250 A50 50 0 0 0 235 206.7" fill="none" stroke="#0D9488" stroke-width="5"/>
+            <polygon points="235,206.7 248,203 243,215" fill="#0D9488"/>
+            <rect x="276" y="186" width="62" height="30" rx="10" fill="#CCFBF1"/>
+            <text x="307" y="208" text-anchor="middle" font-size="19" font-weight="800" fill="#0D9488" font-family="JetBrains Mono,monospace">120°</text>
+          </g>
+          <g transform="translate(260 250)"><polygon points="14,0 -10,-10 -5,0 -10,10" fill="#221A3A"/></g>
+        </svg>
+        <div class="ml-fig-f"><span><i style="background:#7C3AED"></i>زاوية داخلية</span><span><i style="background:#0D9488"></i>زاوية دوران السلحفاة (خارجية)</span></div>
+      </div></div>`;
+    const root = $('.ml', b), btns = $$('.opt', b), steps = $$('.ml-step', b);
+    let done = false, timers = [];
+    btns.forEach(btn => btn.onclick = () => {
+      if (done) return;
+      if (+btn.dataset.i === c.answer) {
+        done = true; btn.classList.add('ok'); btns.forEach(x => x !== btn && x.classList.add('dim'));
+        root.classList.add('solved'); SFX.success(); confetti(50);
+        timers = steps.map((st, k) => setTimeout(() => { st.classList.add('show'); SFX.pop(); }, 300 + k * 700));
+      } else {
+        btn.classList.add('bad'); btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake'); SFX.wrong();
+      }
+    });
+    const reset = () => { timers.forEach(clearTimeout); done = false; root.classList.remove('solved'); steps.forEach(st => st.classList.remove('show')); btns.forEach(x => x.classList.remove('ok', 'bad', 'dim', 'shake')); };
+    return { onEnter: reset };
+  },
+
+  /* ---------- 🔗 صِلي الأمر بالشرح (توصيل بخطوط) ---------- */
+  match(b, c) {
+    const COLORS = ['#7C3AED', '#0D9488', '#DB2777', '#D97706', '#2563EB', '#16A34A'];
+    const N = c.pairs.length, order = c.order || c.pairs.map((_, i) => i);
+    b.innerHTML = `<div class="mt-top rv"><div class="intro">${c.intro}</div><div class="mt-score js-sc"></div><button class="btn btn-ghost sm js-sol">👀 الحل</button><button class="btn btn-ghost sm js-rst">↺ إعادة</button></div>
+      <div class="mt rv">
+        <div class="mt-col mt-cmds">${c.pairs.map((p, i) => `<button class="mt-i" data-k="${i}" style="--c:${COLORS[i % 6]}"><span>${highlightLine(p.cmd)}</span></button>`).join('')}</div>
+        <div></div>
+        <div class="mt-col mt-descs">${order.map(i => `<button class="mt-i" data-k="${i}" style="--c:${COLORS[i % 6]}">${c.pairs[i].desc}</button>`).join('')}</div>
+        <svg class="mt-svg js-svg"></svg>
+      </div>
+`;
+    const wrap = $('.mt', b), svg = $('.js-svg', b), sc = $('.js-sc', b);
+    const cmds = $$('.mt-cmds .mt-i', b), descs = $$('.mt-descs .mt-i', b);
+    let sel = null, done = new Set();
+    const upd = () => sc.innerHTML = `التوصيلات الصحيحة: <b>${done.size}</b> / ${N}`;
+    function pt(el, side) {
+      const W = wrap.getBoundingClientRect(), r = el.getBoundingClientRect(), k = wrap.offsetWidth / W.width;
+      return [((side === 'L' ? r.left : r.right) - W.left) * k, (r.top + r.height / 2 - W.top) * k];
+    }
+    function line(k, cls, color) {
+      const cEl = cmds.find(x => +x.dataset.k === k), dEl = descs.find(x => +x.dataset.k === k);
+      return lineBetween(cEl, dEl, cls, color);
+    }
+    function lineBetween(cEl, dEl, cls, color) {
+      // الأوامر على اليمين (بداية RTL)، والشروح على اليسار
+      const a = pt(cEl, 'L'), z = pt(dEl, 'R'), mx = (a[0] + z[0]) / 2;
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', `M${a[0]} ${a[1]} C${mx} ${a[1]} ${mx} ${z[1]} ${z[0]} ${z[1]}`);
+      path.setAttribute('pathLength', '1');
+      if (cls) path.setAttribute('class', cls);
+      if (color) path.style.stroke = color;
+      svg.append(path); return path;
+    }
+    function connect(k) {
+      done.add(k);
+      cmds.concat(descs).filter(x => +x.dataset.k === k).forEach(x => { x.classList.remove('sel'); x.classList.add('ok'); });
+      line(k, '', COLORS[k % 6]); upd();
+    }
+    function click(el) {
+      const k = +el.dataset.k, isCmd = cmds.includes(el);
+      if (done.has(k) && el.classList.contains('ok')) return;
+      if (!sel || cmds.includes(sel) === isCmd) {
+        if (sel) sel.classList.remove('sel');
+        sel = el; el.classList.add('sel'); SFX.pop(); return;
+      }
+      const other = sel; sel = null; other.classList.remove('sel');
+      if (+other.dataset.k === k) {
+        connect(k); SFX.success();
+        if (done.size === N) { confetti(); toast('🌟 أحسنتِ! وصّلتِ كل الأوامر بشكل صحيح', 'ok'); }
+      } else {
+        const cEl = isCmd ? el : other, dEl = isCmd ? other : el;
+        const bad = lineBetween(cEl, dEl, 'bad');
+        [el, other].forEach(x => { x.classList.remove('bad'); void x.offsetWidth; x.classList.add('bad'); });
+        SFX.wrong(); setTimeout(() => bad.remove(), 700);
+      }
+    }
+    cmds.concat(descs).forEach(el => el.onclick = () => click(el));
+    function reset() { sel = null; done.clear(); svg.innerHTML = ''; cmds.concat(descs).forEach(x => x.classList.remove('sel', 'ok', 'bad')); upd(); }
+    $('.js-rst', b).onclick = () => { reset(); SFX.pop(); };
+    $('.js-sol', b).onclick = () => { c.pairs.forEach((_, k) => { if (!done.has(k)) connect(k); }); SFX.success(); };
+    upd();
+    // إعادة رسم الخطوط عند تغيّر حجم الشاشة
+    window.addEventListener('resize', () => { const ks = [...done]; svg.innerHTML = ''; ks.forEach(k => line(k, '', COLORS[k % 6])); });
+  },
+
+  /* ---------- 📝 اختبار متعدد الأسئلة (تقويم تكويني / ختامي) ---------- */
+  quiz(b, c) {
+    const L = ['أ', 'ب', 'ج', 'د'], Q = c.questions;
+    let k = 0, score = 0, tried = false, answered = false;
+    b.innerHTML = `<div class="qz">
+      <div class="qz-top rv"><div class="qz-dots js-dots">${Q.map(() => '<i></i>').join('')}</div><div class="qz-score js-sc"></div></div>
+      <div class="qz-stage js-st"></div></div>`;
+    const st = $('.js-st', b), dots = $$('.js-dots i', b), sc = $('.js-sc', b);
+    const upd = () => { sc.innerHTML = `السؤال <b>${Math.min(k + 1, Q.length)}</b> من ${Q.length} • ✔ <b>${score}</b>`; dots.forEach((d, i) => d.className = i < k ? 'done' : i === k ? 'now' : ''); };
+    function show() {
+      tried = false; answered = false; upd();
+      const it = Q[k];
+      st.innerHTML = `<div class="q-card qz-in"><span class="q-ico">${k + 1}</span><div>${it.q}</div></div>
+        <div class="opts qz-opts">${it.options.map((o, i) => `<button class="opt" data-i="${i}"><span class="ol">${L[i]}</span><span>${o}</span></button>`).join('')}</div>
+        <div class="explain js-exp"><span>💡 ${it.explain || ''}</span><button class="btn btn-primary sm js-nx">${k < Q.length - 1 ? 'السؤال التالي ◀' : '🏆 النتيجة'}</button></div>`;
+      const btns = $$('.opt', st), exp = $('.js-exp', st);
+      btns.forEach(btn => btn.onclick = () => {
+        if (answered) return;
+        const i = +btn.dataset.i;
+        if (i === it.answer) {
+          answered = true; if (!tried) score++;
+          btn.classList.add('ok'); btns.forEach(x => x !== btn && x.classList.add('dim'));
+          SFX.success(); confetti(40); exp.classList.add('show'); upd();
+        } else {
+          tried = true; btn.classList.add('bad'); btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake'); SFX.wrong();
+        }
+      });
+      $('.js-nx', st).onclick = () => { k++; SFX.pop(); k < Q.length ? show() : finish(); };
+    }
+    function finish() {
+      upd(); dots.forEach(d => d.className = 'done');
+      const stars = score === Q.length ? '🌟🌟🌟' : score >= Q.length * .6 ? '🌟🌟' : '🌟';
+      st.innerHTML = `<div class="qz-end"><div class="qz-stars">${stars}</div>
+        <div class="qz-res">أجبتِ من المحاولة الأولى على <b>${score}</b> من <b>${Q.length}</b></div>
+        <div class="qz-msg">${score === Q.length ? 'ممتاز! أنتِ مبرمجة رائعة 🎉' : 'أحسنتِ! راجعي الأسئلة التي أخطأتِ فيها 💪'}</div>
+        <button class="btn btn-ghost js-re">↺ إعادة الاختبار</button></div>`;
+      SFX.success(); confetti(90);
+      $('.js-re', st).onclick = () => { k = 0; score = 0; SFX.pop(); show(); };
+    }
+    show();
+    return { onEnter() { if (k === 0 && !answered) show(); } };
+  },
 
   /* ---------- 🧰 لوحة دوال الرسم مع عرض متحرك لكل دالة ---------- */
   funcs(b, c) {
@@ -1667,7 +1933,7 @@ const RENDER = {
           <div class="tt-btns"><button class="btn btn-ghost sm js-pause">⏸ إيقاف</button><button class="btn btn-ghost sm js-rst">↺</button></div></div>
       </div>
       <div class="tps-foot rv"><button class="btn btn-primary js-ans">📜 اعرضي الحل المقترح</button></div>
-      <div class="ans-panel js-panel"><div class="ans-head"><b>📜 خوارزمية مقترحة</b><button class="btn btn-ghost sm js-close">✕ إغلاق</button></div>
+      <div class="ans-panel js-panel"><div class="ans-head"><b>${c.answerTitle || '📜 خوارزمية مقترحة'}</b><button class="btn btn-ghost sm js-close">✕ إغلاق</button></div>
         <ol class="ans-list">${c.answer.map(s => `<li>${s}</li>`).join('')}</ol></div>
     </div>`;
     const phases = $$('.phase', b), lbl = $('.js-lbl', b), pauseBtn = $('.js-pause', b);
