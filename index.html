@@ -221,6 +221,25 @@ h2{font-size:56px;font-weight:800;color:var(--p900);line-height:1.15}
 
 
 
+
+/* ==========================================================
+   🎬 شريحة الفيديو
+   ========================================================== */
+.vs{flex:1;display:flex;flex-direction:column;align-items:center;gap:14px;min-height:0}
+.vs-frame{position:relative;height:100%;max-height:600px;aspect-ratio:16/9;background:#000;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(46,16,101,.7);border:6px solid #fff;outline:3px solid var(--p200)}
+.vs-frame video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+.vs-big{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle,rgba(46,16,101,.15),rgba(46,16,101,.55));border:none;cursor:pointer;transition:opacity .3s}
+.vs-big span{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;font-size:64px;color:#fff;padding-inline-start:10px;
+  background:linear-gradient(135deg,var(--pink),#DB2777);box-shadow:0 0 0 14px rgba(236,72,153,.25),0 20px 40px -10px rgba(0,0,0,.5);animation:vsPulse 2s ease-in-out infinite}
+.vs.playing .vs-big{opacity:0;pointer-events:none}
+@keyframes vsPulse{50%{box-shadow:0 0 0 26px rgba(236,72,153,.12),0 20px 40px -10px rgba(0,0,0,.5)}}
+.vs-bar{display:flex;align-items:center;gap:14px;width:100%;max-width:1066px}
+.vs-bar .btn{font-size:22px;padding:8px 20px}
+.vs-track{flex:1;height:12px;border-radius:999px;background:var(--p100);cursor:pointer;position:relative;overflow:hidden}
+.vs-track i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--p600),var(--pink));border-radius:999px}
+.vs-time{font-family:var(--mono);font-size:20px;font-weight:700;color:var(--p800);direction:ltr;min-width:120px;text-align:center}
+.vs-note{font-size:24px;font-weight:800;color:var(--muted)}
+
 /* ==========================================================
    📐 ربط بالرياضيات
    ========================================================== */
@@ -855,6 +874,18 @@ const SLIDES = [
     ],
     note:'💡 استخدمنا البرمجة للحساب… واليوم سنستخدمها <b>للرسم</b>! 🎨' },
 
+  /* 🎬 فيديو التمهيد */
+  { strategy:'التعلّم بالمشاهدة', type:'video', chip:'🎬 تمهيد', title:'تمهيد: شاهدي الفيديو 🎬', anim:'zoom',
+    src:'media/intro-video.mp4',
+    note:'👀 شاهدي الفيديو جيدًا… ثم سنكتشف معًا كيف ترسم السلحفاة!' },
+
+  /* 5) التمهيد */
+  { strategy:'توقّع – لاحظ – فسّر', type:'turtleIntro', chip:'🤔 ماذا تتوقعين؟', title:'تمهيد: السلحفاة الرسّامة', anim:'zoom',
+    question:'سلحفاة تمسك <b>قلمًا</b> وترسم خطًا أينما مشت… ماذا سترسم بهذه الأوامر؟',
+    steps:4, move:100, turn:90,
+    answer:'🟩 رسمت <b>مربعًا</b>! السلحفاة ترسم خطًا أثناء حركتها.',
+    bridge:'اليوم سنبرمج <b>سلحفاة افتراضية (Virtual Turtle)</b> بلغة بايثون لترسم لنا أشكالًا رائعة 🎨' },
+
   /* 4) الأهداف */
   { strategy:'قائمة التحقّق', type:'list', chip:'🎯 الأهداف', title:'أهداف درس اليوم', anim:'fade',
     intro:'في نهاية الدرس ستكونين قادرة على أن… <b>(اضغطي على الهدف عند تحقّقه ✔)</b>',
@@ -864,14 +895,6 @@ const SLIDES = [
       { icon:'✏️', text:'ترسمي خطًا ومربعًا ومستطيلًا ومثلثًا ودائرة.' },
       { icon:'🔤', text:'تكتبي نصًا على الشاشة باستخدام <span class="ltr">write()</span>' }
     ] },
-
-  /* 5) التمهيد */
-  { strategy:'توقّع – لاحظ – فسّر', type:'turtleIntro', chip:'🤔 ماذا تتوقعين؟', title:'تمهيد: السلحفاة الرسّامة', anim:'zoom',
-    question:'سلحفاة تمسك <b>قلمًا</b> وترسم خطًا أينما مشت… ماذا سترسم بهذه الأوامر؟',
-    steps:4, move:100, turn:90,
-    answer:'🟩 رسمت <b>مربعًا</b>! السلحفاة ترسم خطًا أثناء حركتها.',
-    video:'media/intro-video.mp4', voice:'media/intro-voice.mp3',
-    bridge:'اليوم سنبرمج <b>سلحفاة افتراضية (Virtual Turtle)</b> بلغة بايثون لترسم لنا أشكالًا رائعة 🎨' },
 
   /* 6) النماذج البرمجية */
   { strategy:'العرض التفاعلي', type:'concept', chip:'📦 مفهوم جديد', title:'النماذج البرمجية ونموذج السلحفاة', anim:'zoom' },
@@ -1421,6 +1444,37 @@ const RENDER = {
   },
 
 
+  /* ---------- 🎬 شريحة فيديو ---------- */
+  video(b, c) {
+    b.innerHTML = `<div class="vs">
+      <div class="vs-frame rv"><video src="${c.src}" playsinline preload="metadata"></video>
+        <button class="vs-big" title="تشغيل"><span>▶</span></button></div>
+      <div class="vs-bar rv">
+        <button class="btn btn-primary js-pp">▶ تشغيل</button>
+        <button class="btn btn-ghost js-rs">↺ من البداية</button>
+        <div class="vs-track js-tr"><i></i></div>
+        <span class="vs-time js-tm">0:00 / 0:00</span>
+        <button class="btn btn-ghost js-fs" title="ملء الشاشة">⛶</button>
+      </div>
+      ${c.note ? `<div class="vs-note rv">${c.note}</div>` : ''}
+    </div>`;
+    const root = $('.vs', b), v = $('video', b), pp = $('.js-pp', b), tr = $('.js-tr', b), bar = $('i', tr), tm = $('.js-tm', b);
+    const f = t => isFinite(t) ? Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0') : '0:00';
+    const upd = () => {
+      pp.textContent = v.paused ? '▶ تشغيل' : '⏸ إيقاف';
+      root.classList.toggle('playing', !v.paused);
+      bar.style.width = (v.duration ? v.currentTime / v.duration * 100 : 0) + '%';
+      tm.textContent = f(v.currentTime) + ' / ' + f(v.duration);
+    };
+    const toggle = () => { v.paused ? v.play() : v.pause(); };
+    ['play', 'pause', 'timeupdate', 'loadedmetadata', 'ended'].forEach(ev => v.addEventListener(ev, upd));
+    $('.vs-big', b).onclick = toggle; v.onclick = toggle; pp.onclick = toggle;
+    $('.js-rs', b).onclick = () => { v.currentTime = 0; v.play(); };
+    tr.onclick = e => { const r = tr.getBoundingClientRect(); if (v.duration) v.currentTime = (e.clientX - r.left) / r.width * v.duration; };
+    $('.js-fs', b).onclick = () => { try { v.requestFullscreen ? v.requestFullscreen() : v.webkitEnterFullscreen(); } catch (e) {} };
+    return { onLeave() { v.pause(); }, onSpace: toggle };
+  },
+
   /* ---------- 📐 ربط بالرياضيات: الزاوية الداخلية والخارجية ---------- */
   mathLink(b, c) {
     const L = ['أ', 'ب', 'ج', 'د'];
@@ -1693,19 +1747,18 @@ const RENDER = {
     const root = $('.ti', b), tG = $('.js-t', b), trail = $('.js-trail', b), fill = $('.js-fill', b),
           cmds = $$('.js-c', b), dots = $$('.js-steps i', b), ans = $('.js-ans', b),
           play = $('.js-play', b), btns = $('.js-btns', b), again = $('.js-again', b);
-    /* 🎬 فيديو التمهيد: فيديو صامت + تعليق صوتي يعملان معًا */
+    /* 🎬 فيديو التمهيد (مع التعليق الصوتي) */
     let vidOv = null;
     if (c.video) {
       vidOv = h('div', 'vid-ov', `<div class="vid-card"><button class="vid-x" title="إغلاق">✕</button>
-        <video src="${c.video}" playsinline muted preload="auto"></video>
-        ${c.voice ? `<audio src="${c.voice}" preload="auto"></audio>` : ''}
+        <video src="${c.video}" playsinline preload="auto"></video>
         <div class="vid-bar"><button class="btn btn-primary js-vp">⏸ إيقاف</button><button class="btn btn-ghost js-vr">↺ من البداية</button></div></div>`);
       el.append(vidOv);
-      const v = $('video', vidOv), a = $('audio', vidOv), vp = $('.js-vp', vidOv);
+      const v = $('video', vidOv), vp = $('.js-vp', vidOv);
       const setBtn = () => vp.textContent = v.paused ? '▶ تشغيل' : '⏸ إيقاف';
-      const playAll = () => { v.play(); if (a) a.play(); setBtn(); };
-      const pauseAll = () => { v.pause(); if (a) a.pause(); setBtn(); };
-      const restart = () => { v.currentTime = 0; if (a) a.currentTime = 0; playAll(); };
+      const playAll = () => { v.play(); setBtn(); };
+      const pauseAll = () => { v.pause(); setBtn(); };
+      const restart = () => { v.currentTime = 0; playAll(); };
       vidOv.closeVid = () => { pauseAll(); vidOv.classList.remove('show'); };
       $('.js-vid', b).onclick = () => { vidOv.classList.add('show'); restart(); };
       vp.onclick = () => v.paused ? playAll() : pauseAll();
@@ -2370,6 +2423,7 @@ document.addEventListener('keydown', e => {
   const modalOpen = !!$('.modal.open');
   if (e.key === 'ت' || e.code === 'KeyJ') { e.preventDefault(); clap(); return; }
   if (modalOpen) { if (e.code === 'Space') e.preventDefault(); return; }
+  if (e.code === 'Space' && slides[cur].api.onSpace) { e.preventDefault(); slides[cur].api.onSpace(); return; }
   switch (e.key) {
     case 'ArrowRight': case 'PageDown': e.preventDefault(); next(); break;
     case 'ArrowLeft': case 'PageUp': e.preventDefault(); prev(); break;
