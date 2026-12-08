@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صفحة العملي — الرسم باستخدام البرمجة</title>
+<!-- كل شيء محفوظ داخل المجلد: تعمل الصفحة بدون إنترنت، ولا تحفظ أي بيانات -->
+<style>
+@font-face{font-family:'Cairo';font-style:normal;src:url('fonts/Cairo-arabic.woff2') format('woff2');font-weight:200 1000;font-display:swap;unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'Cairo';font-style:normal;src:url('fonts/Cairo-latin-ext.woff2') format('woff2');font-weight:200 1000;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Cairo';font-style:normal;src:url('fonts/Cairo-latin.woff2') format('woff2');font-weight:200 1000;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;src:url('fonts/JetBrainsMono-latin-ext.woff2') format('woff2');font-weight:100 800;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'JetBrains Mono';font-style:normal;src:url('fonts/JetBrainsMono-latin.woff2') format('woff2');font-weight:100 800;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+
+:root{
+  --p900:#2E1065;--p800:#4C1D95;--p700:#6D28D9;--p600:#7C3AED;--p500:#8B5CF6;--p400:#A78BFA;--p300:#C4B5FD;--p200:#DDD6FE;--p100:#EDE9FE;--p50:#F7F5FF;
+  --mint:#14B8A6;--mint-l:#CCFBF1;--amber:#F59E0B;--amber-l:#FEF3C7;
+  --ok:#16A34A;--ok-l:#DCFCE7;--bad:#E11D48;--bad-l:#FFE4E6;
+  --ink:#1A1330;--muted:#3B3354;--code:#1C1830;--code2:#2A2445;
+  --shadow:0 14px 34px -18px rgba(76,29,149,.45);
+  --font:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;
+  --mono:'JetBrains Mono',Consolas,'Cairo','Courier New',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--font);color:var(--ink);background:radial-gradient(circle at 90% 0,#F1E8FF 0,transparent 40%),radial-gradient(circle at 0 100%,#DDF7F2 0,transparent 35%),#FBFAFF;font-weight:700}
+button{font-family:inherit;color:inherit;cursor:pointer}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:var(--mono)}
+
+/* الشريط العلوي */
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:18px;padding:12px 26px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:2px solid var(--p100)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .ic{font-size:34px}
+.brand h1{font-size:26px;font-weight:900;color:var(--p900);line-height:1.2}
+.brand small{display:block;font-size:15px;color:var(--muted);font-weight:700}
+.name{margin-inline-start:auto;display:flex;align-items:center;gap:10px;font-size:18px;color:var(--p800);font-weight:800}
+.name input{font-family:inherit;font-size:19px;font-weight:800;color:var(--ink);border:2px solid var(--p200);border-radius:14px;padding:8px 14px;width:240px;outline:none;background:var(--p50)}
+.name input:focus{border-color:var(--p500);background:#fff}
+.prog{display:flex;align-items:center;gap:8px;font-size:17px;color:var(--muted)}
+.prog b{color:var(--mint);font-size:22px}
+
+/* التخطيط */
+.wrap{display:grid;grid-template-columns:270px 1fr;gap:24px;padding:22px 26px;max-width:1500px;margin:0 auto}
+.steps{position:sticky;top:96px;align-self:start;display:flex;flex-direction:column;gap:8px}
+.step{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid transparent;border-radius:18px;padding:10px 14px;font-size:20px;font-weight:800;text-align:right;box-shadow:var(--shadow);transition:.2s}
+.step:hover{border-color:var(--p200)}
+.step.on{border-color:var(--p500);background:var(--p50)}
+.step .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--p100);color:var(--p700);font-family:var(--mono);font-size:16px;flex:none}
+.step .t{flex:1}
+.step .st{font-size:15px;display:flex;gap:3px}
+.step.res{background:linear-gradient(135deg,var(--p700),var(--p500));color:#fff;justify-content:center}
+
+.main{min-width:0;display:flex;flex-direction:column;gap:18px}
+.card{background:#fff;border-radius:26px;box-shadow:var(--shadow);padding:20px 24px}
+.hdr{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.badge{font-size:19px;font-weight:900;padding:5px 16px;border-radius:999px;background:var(--p100);color:var(--p700)}
+.badge.q{background:var(--amber-l);color:#92400E}
+.hdr h2{font-size:34px;font-weight:900;color:var(--p900)}
+.task{margin-top:10px;font-size:26px;line-height:1.6;color:var(--ink)}
+.task b{color:var(--p700);font-weight:900}
+.q b,.opt b{font-weight:900}
+.checks{margin-top:12px;display:flex;flex-wrap:wrap;gap:10px}
+.chk{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:800;background:var(--p50);border:2px solid var(--p100);border-radius:14px;padding:6px 14px;color:var(--muted)}
+.chk i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid var(--p300);font-size:14px}
+.chk.ok{background:var(--ok-l);border-color:#86EFAC;color:#14532D}
+.chk.ok i{background:var(--ok);border-color:var(--ok);color:#fff}
+.done-msg{display:none;margin-top:12px;font-size:23px;font-weight:900;color:#14532D;background:var(--ok-l);border-radius:14px;padding:10px 16px}
+.done-msg.show{display:block;animation:rise .4s}
+
+/* المحاكي */
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ed{background:var(--code);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 16px;background:var(--code2);direction:ltr}
+.bar i{width:12px;height:12px;border-radius:50%;background:#FF5F57}.bar i:nth-child(2){background:#FEBC2E}.bar i:nth-child(3){background:#28C840}
+.bar span{color:#A59BC7;font-family:var(--mono);font-size:15px;margin-left:10px}
+.edbody{display:flex;flex:1;min-height:340px;direction:ltr}
+.gut{padding:14px 8px 14px 14px;color:#6E6593;font-family:var(--mono);font-size:21px;line-height:1.6;text-align:right;user-select:none;white-space:pre}
+.ta{flex:1;background:transparent;border:none;outline:none;resize:none;color:#EDE9FE;font-family:var(--mono);font-size:21px;line-height:1.6;padding:14px 16px 14px 6px;caret-color:#7CF5D8;white-space:pre;overflow:auto}
+.status{padding:10px 16px;font-size:19px;font-weight:800;background:var(--code2);color:#A59BC7;min-height:44px;direction:rtl}
+.status.ok{color:#7CF5D8}.status.bad{color:#FDA4AF}
+.view{background:#fff;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);border:2px solid var(--p100);display:flex;flex-direction:column;align-self:start}
+.view .bar{background:var(--p50)}
+.view .bar span{color:var(--p700)}
+.cv{position:relative;width:100%;aspect-ratio:560/400;margin:auto 0}
+.cv canvas{position:absolute;inset:0;width:100%;height:100%}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{font-size:22px;font-weight:900;border:none;border-radius:16px;padding:10px 22px;display:inline-flex;align-items:center;gap:8px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-run{background:linear-gradient(135deg,#0F9E94,var(--mint));color:#fff;box-shadow:0 10px 20px -10px var(--mint)}
+.btn-pri{background:linear-gradient(135deg,var(--p700),var(--p500));color:#fff;box-shadow:0 10px 20px -10px var(--p600)}
+.btn-gh{background:#fff;color:var(--p700);border:2px solid var(--p200)}
+
+/* سؤال التقييم */
+.q{font-size:29px;font-weight:900;color:var(--p900);margin-top:8px;line-height:1.5}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.opt{display:flex;align-items:center;gap:14px;background:#fff;border:3px solid var(--p200);border-radius:18px;padding:12px 18px;font-size:24px;font-weight:800;text-align:right;transition:.2s}
+.opt:hover:not(:disabled){border-color:var(--p500);transform:translateY(-2px)}
+.opt .l{width:38px;height:38px;border-radius:50%;background:var(--p100);color:var(--p700);display:grid;place-items:center;flex:none;font-size:19px}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--ok-l);border-color:var(--ok)}
+.opt.ok .l{background:var(--ok);color:#fff}
+.opt.bad{background:var(--bad-l);border-color:var(--bad)}
+.opt.bad .l{background:var(--bad);color:#fff}
+.opt.dim{opacity:.45}
+.result{display:none;margin-top:16px;border-radius:20px;padding:16px 22px;align-items:center;gap:18px}
+.result.show{display:flex;animation:rise .4s}
+.result .big{font-size:56px;line-height:1}
+.result .rt{font-size:30px;font-weight:900}
+.result .rs{font-size:21px;font-weight:700;margin-top:4px}
+.result.ok{background:var(--ok-l);color:#14532D;border:3px solid var(--ok)}
+.result.bad{background:var(--bad-l);color:#881337;border:3px solid var(--bad)}
+.nav{display:flex;justify-content:space-between;gap:12px}
+
+/* النتيجة النهائية */
+.final{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;padding:30px}
+.final .who{font-size:30px;font-weight:900;color:var(--p900)}
+.ring{width:190px;height:190px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--mint) calc(var(--v)*1%),var(--p100) 0);position:relative}
+.ring::before{content:'';position:absolute;inset:16px;border-radius:50%;background:#fff}
+.ring span{position:relative;font-size:46px;font-weight:900;color:var(--p900);font-family:var(--mono)}
+.final .sub{font-size:24px;color:var(--muted)}
+table{width:100%;border-collapse:separate;border-spacing:0 8px;font-size:22px}
+th{color:var(--muted);font-size:18px;padding:4px 12px}
+td{background:var(--p50);padding:10px 14px;font-weight:800}
+td:first-child{border-radius:0 14px 14px 0}td:last-child{border-radius:14px 0 0 14px}
+.y{color:var(--ok);font-weight:900}.x{color:var(--bad);font-weight:900}.e{color:#9C94B5}
+.note{font-size:17px;color:var(--muted);margin-top:6px}
+
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.shake{animation:shake .4s}
+
+@media (max-width:1100px){.wrap{grid-template-columns:1fr}.steps{position:static;flex-direction:row;flex-wrap:wrap}.step .t{display:none}.sim{grid-template-columns:1fr}.opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand"><span class="ic">🐢</span><div><h1>صفحة العملي: الرسم باستخدام البرمجة</h1><small>المهارات الرقمية • الصف الأول المتوسط</small></div></div>
+  <label class="name">👩‍🎓 اسمكِ: <input id="stName" type="text" placeholder="اكتبي اسمكِ هنا" autocomplete="off"></label>
+  <div class="prog">الأسئلة الصحيحة: <b id="pScore">0</b> / <span id="pTotal">0</span></div>
+</header>
+
+<div class="wrap">
+  <nav class="steps" id="steps"></nav>
+  <main class="main" id="main"></main>
+</div>
+
+<script>
+/* ######################################################################
+   ✏️ الأنشطة — لكل شرح في الدرس: مهمة عملية + سؤال تقييم
+   checks: شروط يتحقق منها البرنامج في كود الطالبة بعد التشغيل الناجح
+   ###################################################################### */
+const ACTIVITIES = [
+  { icon:'🐢', title:'أول سلحفاة',
+    task:'اكتبي سطرين: <b>استيراد نموذج السلحفاة</b>، ثم <b>إنشاء سلحفاة</b> باسم <span class="ltr">myTurtle</span>، ثم اضغطي ▶ تشغيل.',
+    code:'# 1) استوردي نموذج السلحفاة\n\n# 2) أنشئي سلحفاة باسم myTurtle\n',
+    checks:[ { label:'استيراد نموذج السلحفاة', test:c => /from\s+turtle\s+import\s*\*/.test(c) },
+             { label:'إنشاء سلحفاة باسم myTurtle', test:c => /myTurtle\s*=\s*Turtle\(\)/.test(c) } ],
+    q:'عند تشغيل البرنامج، أين تظهر السلحفاة؟',
+    options:['في أعلى النافذة','في منتصف النافذة عند <span class="ltr">(0 , 0)</span>','في أسفل يسار النافذة','لا تظهر أبدًا'], answer:1 },
+
+  { icon:'🎨', title:'شكل السلحفاة',
+    task:'اجعلي السلحفاة على شكل <b>turtle</b>، ولونها <b>purple</b>، وحجمها <b>3</b>.',
+    code:'from turtle import*\nt=Turtle()\n# غيّري الشكل واللون والحجم هنا\n',
+    checks:[ { label:'الشكل turtle', test:c => /\.shape\(\s*["']turtle["']\s*\)/.test(c) },
+             { label:'اللون purple', test:c => /\.color\(\s*["']purple["']\s*\)/.test(c) },
+             { label:'الحجم 3', test:c => /\.shapesize\(\s*3\s*\)/.test(c) } ],
+    q:'أي أمر يجعل السلحفاة على شكل <b>دائرة</b>؟',
+    options:['<span class="ltr">t.shape("circle")</span>','<span class="ltr">t.color("circle")</span>','<span class="ltr">t.shapesize("circle")</span>','<span class="ltr">t.circle(10)</span>'], answer:0 },
+
+  { icon:'✏️', title:'رسم خط',
+    task:'اجعلي السلحفاة ترسم خطًا <b>طوله 150 بكسل</b> باللون <b>blue</b>.',
+    code:'from turtle import*\nt=Turtle()\nt.shape("turtle")\n# ارسمي خطًا أزرق طوله 150\n',
+    checks:[ { label:'اللون blue', test:c => /\.(pen)?color\(\s*["']blue["']\s*\)/.test(c) },
+             { label:'خط طوله 150', test:c => /\.forward\(\s*150\s*\)/.test(c) } ],
+    q:'ماذا يفعل الأمر <span class="ltr">forward(70)</span>؟',
+    options:['يحرك السلحفاة للأمام 70 بكسل','يدوّر السلحفاة 70 درجة','يحرك السلحفاة للخلف 70 بكسل','يرسم دائرة نصف قطرها 70'], answer:0 },
+
+  { icon:'🟩', title:'رسم مربع',
+    task:'أكملي الأوامر لترسم السلحفاة <b>مربعًا طول ضلعه 100</b>.',
+    code:'from turtle import*\nt=Turtle()\nt.color("green")\nt.forward(100)\nt.left(90)\n# أكملي المربع\n',
+    checks:[ { label:'4 أضلاع طول كل منها 100', test:c => (c.match(/\.forward\(\s*100\s*\)/g) || []).length >= 4 },
+             { label:'الدوران 90 درجة', test:c => (c.match(/\.(left|right)\(\s*90\s*\)/g) || []).length >= 3 } ],
+    q:'كم درجة تدور السلحفاة عند كل زاوية لرسم <b>مربع</b>؟',
+    options:['45 درجة','90 درجة','120 درجة','180 درجة'], answer:1 },
+
+  { icon:'🔺', title:'رسم مثلث',
+    task:'ارسمي <b>مثلثًا متطابق الأضلاع</b> طول ضلعه <b>120</b> باللون <b>red</b>.',
+    code:'from turtle import*\nt=Turtle()\nt.color("red")\n# ارسمي المثلث هنا\n',
+    checks:[ { label:'3 أضلاع طول كل منها 120', test:c => (c.match(/\.forward\(\s*120\s*\)/g) || []).length >= 3 },
+             { label:'الدوران 120 درجة', test:c => (c.match(/\.(left|right)\(\s*120\s*\)/g) || []).length >= 2 } ],
+    q:'لماذا تدور السلحفاة <b>120 درجة</b> لرسم مثلث متطابق الأضلاع؟',
+    options:['لأن 360 ÷ 3 = 120','لأن طول الضلع 120','لأن الزاوية الداخلية للمثلث 120','لأن 90 + 30 = 120'], answer:0 },
+
+  { icon:'⭕', title:'رسم دائرة',
+    task:'ارسمي <b>دائرة نصف قطرها 80</b> باللون <b>orange</b>.',
+    code:'from turtle import*\nt=Turtle()\n# ارسمي الدائرة هنا\n',
+    checks:[ { label:'اللون orange', test:c => /\.(pen)?color\(\s*["']orange["']\s*\)/.test(c) },
+             { label:'دائرة نصف قطرها 80', test:c => /\.circle\(\s*80\s*\)/.test(c) } ],
+    q:'في الأمر <span class="ltr">circle(80)</span> ماذا يمثّل الرقم 80؟',
+    options:['قطر الدائرة','نصف قطر الدائرة','محيط الدائرة','عدد الدوائر'], answer:1 },
+
+  { icon:'🔤', title:'كتابة نص',
+    task:'اكتبي <b>اسمكِ</b> على الشاشة باللون <b>red</b> وبمحاذاة <b>الوسط</b> <span class="ltr">align="center"</span>.',
+    code:'from turtle import*\nt=Turtle()\nt.hideturtle()\n# اكتبي اسمكِ هنا\n',
+    checks:[ { label:'لون النص red', test:c => /\.pencolor\(\s*["']red["']\s*\)/.test(c) || /\.color\(\s*["']red["']\s*\)/.test(c) },
+             { label:'كتابة نص بالمحاذاة center', test:c => /\.write\([^)]*align\s*=\s*["']center["']/.test(c) } ],
+    q:'أي دالة نستخدمها لتغيير <b>لون النص</b>؟',
+    options:['<span class="ltr">shape()</span>','<span class="ltr">write()</span>','<span class="ltr">pencolor()</span>','<span class="ltr">shapesize()</span>'], answer:2 }
+];
+
+/* ######################################################################
+   ⚙️ الحالة (في الذاكرة فقط — لا يُحفظ شيء، وتبدأ من جديد عند تحديث الصفحة)
+   ###################################################################### */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const LET = ['أ', 'ب', 'ج', 'د'];
+const state = ACTIVITIES.map(a => ({ code: a.code, practical: false, picked: null }));
+let cur = 0, sim = null;
+
+/* أصوات بسيطة (بدون ملفات) */
+const SFX = {
+  c: null,
+  ac() { try { this.c = this.c || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} return this.c; },
+  tone(f, t, d, type = 'sine', v = .18) { const c = this.ac(); if (!c) return; const o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g).connect(c.destination); o.start(t); o.stop(t + d); },
+  ok() { const c = this.ac(); if (!c) return; const t = c.currentTime; [523, 659, 784, 1046].forEach((f, i) => this.tone(f, t + i * .09, .35, 'triangle')); },
+  no() { const c = this.ac(); if (!c) return; const t = c.currentTime; this.tone(330, t, .25); this.tone(247, t + .16, .4); }
+};
+
+/* ######################################################################
+   🐢 محاكي السلحفاة
+   ###################################################################### */
+function createSim(host, getCode, onStatus) {
+  const W = 560, H = 400, RES = 2;
+  host.innerHTML = '<canvas></canvas><canvas></canvas>';
+  const [dc, sc] = $$('canvas', host);
+  [dc, sc].forEach(cv => { cv.width = W * RES; cv.height = H * RES; });
+  const dx = dc.getContext('2d'), sx = sc.getContext('2d');
+  dx.scale(RES, RES); sx.scale(RES, RES);
+  const P = (x, y) => [W / 2 + x, H / 2 - y];
+  const STOP = {};
+  let runId = 0, turtles = {}, T = null, imported = false;
+  const fresh = () => ({ x: 0, y: 0, h: 0, pen: true, pc: 'black', fc: 'black', w: 1, ss: 1, shape: 'classic', vis: true, fill: null });
+  const frame = () => new Promise(r => requestAnimationFrame(() => r()));
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+
+  function clearAll() { dx.clearRect(0, 0, W, H); sx.clearRect(0, 0, W, H); turtles = {}; T = null; imported = false; }
+  function sprite() {
+    sx.clearRect(0, 0, W, H);
+    Object.values(turtles).forEach(t => {
+      if (!t.vis) return;
+      const [X, Y] = P(t.x, t.y), k = t.ss;
+      sx.save(); sx.translate(X, Y); sx.rotate(-t.h * Math.PI / 180); sx.scale(k, k);
+      sx.fillStyle = t.fc; sx.strokeStyle = t.pc; sx.lineWidth = 1 / k; sx.beginPath();
+      switch (t.shape) {
+        case 'turtle':
+          [[5, 7], [5, -7], [-6, 6], [-6, -6]].forEach(([a, q]) => { sx.moveTo(a + 3, q); sx.arc(a, q, 3, 0, 7); });
+          sx.moveTo(15, 0); sx.arc(11.5, 0, 3.5, 0, 7); sx.moveTo(-8, 0); sx.lineTo(-13, 0); sx.lineTo(-8, 2);
+          sx.moveTo(9, 0); sx.ellipse(0, 0, 9, 7, 0, 0, 7); break;
+        case 'circle': sx.arc(0, 0, 10, 0, 7); break;
+        case 'square': sx.rect(-10, -10, 20, 20); break;
+        case 'triangle': sx.moveTo(11, 0); sx.lineTo(-7, 10); sx.lineTo(-7, -10); sx.closePath(); break;
+        case 'arrow': sx.moveTo(10, 0); sx.lineTo(-10, 10); sx.lineTo(-10, -10); sx.closePath(); break;
+        default: sx.moveTo(9, 0); sx.lineTo(-8, 6); sx.lineTo(-4, 0); sx.lineTo(-8, -6); sx.closePath();
+      }
+      sx.fill(); sx.stroke(); sx.restore();
+    });
+  }
+  function seg(x1, y1, x2, y2) {
+    if (!T.pen) return;
+    const a = P(x1, y1), z = P(x2, y2);
+    dx.strokeStyle = T.pc; dx.lineWidth = Math.max(1, T.w); dx.lineCap = 'round'; dx.lineJoin = 'round';
+    dx.beginPath(); dx.moveTo(a[0], a[1]); dx.lineTo(z[0], z[1]); dx.stroke();
+  }
+  async function moveTo(x, y, id, anim = true) {
+    const d = Math.hypot(x - T.x, y - T.y), n = anim ? Math.max(1, Math.ceil(d / 3)) : 1, x0 = T.x, y0 = T.y;
+    for (let i = 1; i <= n; i++) {
+      if (id !== runId) throw STOP;
+      const nx = x0 + (x - x0) * i / n, ny = y0 + (y - y0) * i / n;
+      seg(T.x, T.y, nx, ny); T.x = nx; T.y = ny; if (T.fill) T.fill.push([nx, ny]);
+      if (anim) { sprite(); await frame(); }
+    }
+  }
+  const fwd = (d, id, anim) => { const r = T.h * Math.PI / 180; return moveTo(T.x + d * Math.cos(r), T.y + d * Math.sin(r), id, anim); };
+  async function turn(a, id) { const n = Math.max(1, Math.ceil(Math.abs(a) / 6)); for (let i = 0; i < n; i++) { if (id !== runId) throw STOP; T.h += a / n; sprite(); await frame(); } }
+  async function circ(r, ext, id) {
+    const n = Math.max(6, Math.ceil(Math.abs(ext) / 3)), st = ext / n * (r < 0 ? -1 : 1), L = 2 * Math.abs(r) * Math.sin(Math.abs(ext / n) * Math.PI / 360);
+    T.h += st / 2; for (let i = 0; i < n; i++) { await fwd(L, id, false); T.h += st; sprite(); await frame(); } T.h -= st / 2;
+  }
+  function splitArgs(s) {
+    const out = []; let cur = '', q = null, d = 0;
+    for (const ch of s) {
+      if (q) { cur += ch; if (ch === q) q = null; continue; }
+      if (ch === '"' || ch === "'") { q = ch; cur += ch; continue; }
+      if ('(['.includes(ch)) d++; if (')]'.includes(ch)) d--;
+      if (ch === ',' && !d) { out.push(cur.trim()); cur = ''; continue; }
+      cur += ch;
+    }
+    if (cur.trim()) out.push(cur.trim()); return out;
+  }
+  function val(s) {
+    s = s.trim();
+    if (/^-?\d+(\.\d+)?$/.test(s)) return +s;
+    const m = s.match(/^(["'])([\s\S]*)\1$/); if (m) return m[2];
+    if (/^[\d+\-*/(). ]+$/.test(s)) { try { return Function('return (' + s + ')')(); } catch (e) {} }
+    return s;
+  }
+  const fail = msg => { throw { msg }; };
+  async function call(fn, argStr, id) {
+    const a = [], kw = {};
+    splitArgs(argStr).forEach(p => { const k = p.match(/^(\w+)\s*=(?!=)\s*([\s\S]+)$/); if (k) kw[k[1]] = val(k[2]); else a.push(val(p)); });
+    const num = i => { const v = a[i]; if (typeof v !== 'number' || isNaN(v)) fail(`الدالة ${fn}() تحتاج رقمًا داخل القوسين`); return v; };
+    const str = i => { if (a[i] === undefined) fail(`الدالة ${fn}() تحتاج قيمة داخل القوسين`); return String(a[i]); };
+    switch (fn) {
+      case 'forward': case 'fd': await fwd(num(0), id); break;
+      case 'backward': case 'back': case 'bk': await fwd(-num(0), id); break;
+      case 'left': case 'lt': await turn(num(0), id); break;
+      case 'right': case 'rt': await turn(-num(0), id); break;
+      case 'goto': case 'setpos': case 'setposition': await moveTo(num(0), num(1), id); break;
+      case 'setheading': case 'seth': T.h = num(0); break;
+      case 'home': await moveTo(0, 0, id); T.h = 0; break;
+      case 'circle': await circ(num(0), a.length > 1 ? num(1) : 360, id); break;
+      case 'penup': case 'pu': case 'up': T.pen = false; break;
+      case 'pendown': case 'pd': case 'down': T.pen = true; break;
+      case 'color': T.pc = str(0); T.fc = a.length > 1 ? str(1) : T.pc; break;
+      case 'pencolor': T.pc = str(0); break;
+      case 'fillcolor': T.fc = str(0); break;
+      case 'begin_fill': T.fill = [[T.x, T.y]]; break;
+      case 'end_fill':
+        if (T.fill && T.fill.length > 2) { dx.fillStyle = T.fc; dx.beginPath(); T.fill.forEach(([x, y], i) => { const p = P(x, y); i ? dx.lineTo(p[0], p[1]) : dx.moveTo(p[0], p[1]); }); dx.closePath(); dx.fill(); }
+        T.fill = null; break;
+      case 'pensize': case 'width': T.w = num(0); break;
+      case 'shape': T.shape = str(0); break;
+      case 'shapesize': case 'turtlesize': T.ss = num(0); break;
+      case 'hideturtle': case 'ht': T.vis = false; break;
+      case 'showturtle': case 'st': T.vis = true; break;
+      case 'speed': break;
+      case 'write': {
+        const [X, Y] = P(T.x, T.y), fs = (String(kw.font || '').match(/\d+/) || [8])[0] * 1.7;
+        dx.fillStyle = T.pc; dx.font = `700 ${fs}px Cairo, Arial, sans-serif`;
+        dx.textAlign = { left: 'left', right: 'right', center: 'center' }[kw.align] || 'left'; dx.textBaseline = 'alphabetic';
+        dx.fillText(str(0), X, Y - 3); break;
+      }
+      case 'clear': dx.clearRect(0, 0, W, H); break;
+      case 'reset': dx.clearRect(0, 0, W, H); Object.assign(T, fresh()); break;
+      default: fail(`الدالة ${fn}() غير موجودة في هذا المحاكي`);
+    }
+    sprite();
+  }
+  async function run() {
+    const id = ++runId; clearAll();
+    const src = getCode().split('\n'); let i = 0;
+    onStatus('⏳ جارٍ التشغيل…', '');
+    try {
+      for (; i < src.length; i++) {
+        if (id !== runId) return false;
+        const s = src[i].trim(); if (!s || s.startsWith('#')) continue;
+        let m;
+        if (/^(from\s+turtle\s+import\s*\*|import\s+turtle)$/.test(s)) imported = true;
+        else if ((m = s.match(/^(\w+)\s*=\s*(?:turtle\.)?Turtle\(\s*\)$/))) {
+          if (!imported) fail('استورِدي نموذج السلحفاة أولًا: from turtle import*');
+          T = turtles[m[1]] = fresh(); sprite();
+        } else if ((m = s.match(/^(\w+)\.(\w+)\s*(\(([\s\S]*)\))?$/))) {
+          if (!turtles[m[1]]) fail(`الاسم ${m[1]} غير معرّف — أنشئي السلحفاة أولًا`);
+          T = turtles[m[1]];
+          if (!m[3]) fail(`${m[2]} بدون أقواس () لا يُنفَّذ`);
+          await call(m[2], m[4], id);
+        } else fail('لم أفهم هذا السطر 🤔 تأكّدي من الكتابة');
+        await wait(120);
+      }
+      onStatus('✅ تم التشغيل بنجاح', 'ok'); return true;
+    } catch (e) {
+      if (e === STOP || id !== runId) return false;
+      onStatus('⚠️ السطر ' + (i + 1) + ': ' + (e.msg || String(e)), 'bad'); SFX.no(); return false;
+    }
+  }
+  return { run, stop() { runId++; }, clear() { runId++; clearAll(); onStatus('', ''); } };
+}
+
+/* ######################################################################
+   🖥️ عرض الصفحة
+   ###################################################################### */
+const score = () => state.filter((s, i) => s.picked === ACTIVITIES[i].answer).length;
+function updTop() { $('#pScore').textContent = score(); $('#pTotal').textContent = ACTIVITIES.length; }
+
+function renderSteps() {
+  $('#steps').innerHTML = ACTIVITIES.map((a, i) => {
+    const s = state[i], q = s.picked === null ? '' : (s.picked === a.answer ? '✅' : '❌');
+    return `<button class="step ${i === cur ? 'on' : ''}" data-i="${i}"><span class="n">${i + 1}</span><span class="t">${a.icon} ${a.title}</span><span class="st">${s.practical ? '🛠️' : ''}${q}</span></button>`;
+  }).join('') + `<button class="step res ${cur === ACTIVITIES.length ? 'on' : ''}" data-i="${ACTIVITIES.length}">🏆 النتيجة</button>`;
+  $$('.step').forEach(b => b.onclick = () => go(+b.dataset.i));
+}
+
+function go(i) { if (sim) sim.stop(); cur = i; renderSteps(); i < ACTIVITIES.length ? renderActivity(i) : renderFinal(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+function renderActivity(i) {
+  const a = ACTIVITIES[i], s = state[i];
+  $('#main').innerHTML = `
+    <section class="card">
+      <div class="hdr"><span class="badge">🛠️ عملي ${i + 1}</span><h2>${a.icon} ${a.title}</h2></div>
+      <p class="task">${a.task}</p>
+      <div class="checks">${a.checks.map(c => `<span class="chk"><i>✔</i>${c.label}</span>`).join('')}</div>
+      <div class="done-msg">🌟 أحسنتِ! أنجزتِ المهمة العملية</div>
+    </section>
+    <section class="sim">
+      <div>
+        <div class="ed"><div class="bar"><i></i><i></i><i></i><span>practice_${i + 1}.py</span></div>
+          <div class="edbody"><div class="gut" id="gut"></div><textarea class="ta" id="ta" spellcheck="false" dir="ltr"></textarea></div>
+          <div class="status" id="status">اكتبي الكود ثم اضغطي ▶ تشغيل</div></div>
+        <div class="btns"><button class="btn btn-run" id="run">▶ تشغيل</button><button class="btn btn-gh" id="clr">🧹 مسح الرسم</button><button class="btn btn-gh" id="orig">↩ الكود الأصلي</button></div>
+      </div>
+      <div class="view"><div class="bar"><i></i><i></i><i></i><span>🪶 Python Turtle Graphics</span></div><div class="cv" id="cv"></div></div>
+    </section>
+    <section class="card">
+      <div class="hdr"><span class="badge q">📝 سؤال التقييم</span></div>
+      <p class="q">${a.q}</p>
+      <div class="opts">${a.options.map((o, k) => `<button class="opt" data-k="${k}"><span class="l">${LET[k]}</span><span>${o}</span></button>`).join('')}</div>
+      <div class="result" id="res"></div>
+    </section>
+    <div class="nav">
+      ${i > 0 ? '<button class="btn btn-gh" id="prev">→ النشاط السابق</button>' : '<span></span>'}
+      <button class="btn btn-pri" id="next">${i < ACTIVITIES.length - 1 ? 'النشاط التالي ←' : '🏆 عرض النتيجة'}</button>
+    </div>`;
+
+  const ta = $('#ta'), gut = $('#gut'), st = $('#status');
+  const lines = () => gut.textContent = ta.value.split('\n').map((_, k) => k + 1).join('\n');
+  ta.value = s.code; lines();
+  ta.oninput = () => { s.code = ta.value; lines(); };
+  ta.onscroll = () => gut.scrollTop = ta.scrollTop;
+  ta.onkeydown = e => { if (e.key === 'Tab') { e.preventDefault(); ta.setRangeText('    ', ta.selectionStart, ta.selectionEnd, 'end'); s.code = ta.value; } };
+  sim = createSim($('#cv'), () => ta.value, (msg, cls) => { st.textContent = msg; st.className = 'status ' + cls; });
+
+  const chks = $$('.chk'), done = $('.done-msg');
+  const paint = () => { if (s.practical) { chks.forEach(c => c.classList.add('ok')); done.classList.add('show'); } };
+  paint();
+  $('#run').onclick = async () => {
+    const ok = await sim.run();
+    if (!ok) return;
+    const res = a.checks.map(c => c.test(ta.value.replace(/#.*$/gm, '')));
+    chks.forEach((c, k) => c.classList.toggle('ok', res[k] || s.practical));
+    if (res.every(Boolean) && !s.practical) { s.practical = true; paint(); SFX.ok(); renderSteps(); }
+  };
+  $('#clr').onclick = () => sim.clear();
+  $('#orig').onclick = () => { ta.value = s.code = a.code; lines(); sim.clear(); };
+
+  const opts = $$('.opt'), res = $('#res');
+  const show = () => {
+    const ok = s.picked === a.answer;
+    opts.forEach((o, k) => { o.disabled = true; o.classList.toggle('ok', k === a.answer); o.classList.toggle('bad', k === s.picked && !ok); o.classList.toggle('dim', k !== a.answer && k !== s.picked); });
+    res.className = 'result show ' + (ok ? 'ok' : 'bad');
+    res.innerHTML = ok
+      ? '<span class="big">✅</span><div><div class="rt">إجابة صحيحة</div><div class="rs">أحسنتِ! اعرضي الشاشة على المعلمة 👩‍🏫</div></div>'
+      : `<span class="big">❌</span><div><div class="rt">إجابة خاطئة</div><div class="rs">الإجابة الصحيحة: (${LET[a.answer]}) — اعرضي الشاشة على المعلمة 👩‍🏫</div></div>`;
+  };
+  if (s.picked !== null) show();
+  opts.forEach(o => o.onclick = () => {
+    if (s.picked !== null) return;
+    s.picked = +o.dataset.k; show(); updTop(); renderSteps();
+    s.picked === a.answer ? SFX.ok() : SFX.no();
+  });
+
+  if ($('#prev')) $('#prev').onclick = () => go(i - 1);
+  $('#next').onclick = () => go(i + 1);
+}
+
+function renderFinal() {
+  const sc = score(), pr = state.filter(s => s.practical).length, n = ACTIVITIES.length;
+  const name = $('#stName').value.trim() || 'الطالبة';
+  $('#main').innerHTML = `
+    <section class="card final">
+      <div class="who">👩‍🎓 ${name.replace(/[<>&]/g, '')}</div>
+      <div class="ring" style="--v:${Math.round(sc / n * 100)}"><span>${sc}/${n}</span></div>
+      <div class="sub">أسئلة التقييم الصحيحة <b>${sc}</b> من ${n} • المهام العملية المنجزة <b>${pr}</b> من ${n}</div>
+      <table>
+        <tr><th>النشاط</th><th>المهمة العملية</th><th>سؤال التقييم</th></tr>
+        ${ACTIVITIES.map((a, i) => { const s = state[i]; return `<tr><td>${i + 1}. ${a.icon} ${a.title}</td>
+          <td>${s.practical ? '<span class="y">✔ منجزة</span>' : '<span class="e">— لم تُنجز</span>'}</td>
+          <td>${s.picked === null ? '<span class="e">— لم تُجب</span>' : s.picked === a.answer ? '<span class="y">✔ صحيحة</span>' : '<span class="x">✘ خاطئة</span>'}</td></tr>`; }).join('')}
+      </table>
+      <p class="note">👩‍🏫 اعرضي هذه الصفحة على المعلمة. النتيجة لا تُحفظ، وتُمسح عند تحديث الصفحة.</p>
+      <button class="btn btn-gh" id="restart">↺ البدء من جديد</button>
+    </section>`;
+  $('#restart').onclick = () => { if (!confirm('هل تريدين مسح كل الإجابات والبدء من جديد؟')) return; state.forEach((s, i) => { s.code = ACTIVITIES[i].code; s.practical = false; s.picked = null; }); updTop(); go(0); };
+}
+
+updTop(); go(0);
+</script>
+</body>
+</html>

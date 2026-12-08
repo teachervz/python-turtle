@@ -4,10 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>الرسم باستخدام البرمجة — عرض تفاعلي</title>
-<!-- الخطوط (إن لم يتوفر الإنترنت سيستخدم المتصفح خطًا بديلًا تلقائيًا) -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- الخطوط محفوظة داخل مجلد fonts لتعمل بدون إنترنت -->
+<style>
+@font-face{font-family:'Cairo';font-style:normal;src:url('fonts/Cairo-arabic.woff2') format('woff2');font-weight:200 1000;font-display:swap;unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'Cairo';font-style:normal;src:url('fonts/Cairo-latin-ext.woff2') format('woff2');font-weight:200 1000;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Cairo';font-style:normal;src:url('fonts/Cairo-latin.woff2') format('woff2');font-weight:200 1000;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;src:url('fonts/JetBrainsMono-latin-ext.woff2') format('woff2');font-weight:100 800;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'JetBrains Mono';font-style:normal;src:url('fonts/JetBrainsMono-latin.woff2') format('woff2');font-weight:100 800;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+</style>
 
 <style>
 /* ==========================================================
@@ -72,6 +76,17 @@ button{font-family:inherit;color:inherit}
 .ttl{display:flex;flex-direction:column}
 .cmt{font-family:var(--mono);color:var(--p400);font-size:21px;direction:ltr;text-align:right}
 h2{font-size:56px;font-weight:800;color:var(--p900);line-height:1.15}
+.btn-vid{background:linear-gradient(135deg,var(--pink),#DB2777);color:#fff;box-shadow:0 12px 24px -12px var(--pink)}
+.vid-ov{position:absolute;inset:0;z-index:20;background:rgba(28,24,48,.78);display:none;align-items:center;justify-content:center}
+.vid-ov.show{display:flex}
+.vid-card{position:relative;background:#fff;border-radius:28px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px;align-items:center}
+.vid-card video{width:1180px;height:664px;border-radius:18px;background:#000;display:block}
+.vid-bar{display:flex;gap:14px}
+.vid-x{position:absolute;top:-18px;left:-18px;width:52px;height:52px;border-radius:50%;border:none;background:var(--bad);color:#fff;font-size:26px;font-weight:800;cursor:pointer}
+.tags{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex:none}
+.strat{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,var(--mint),#0D9488);color:#fff;padding:8px 22px 8px 8px;border-radius:999px;font-size:24px;font-weight:800;white-space:nowrap;box-shadow:0 10px 22px -12px rgba(13,148,136,.8)}
+.strat small{background:rgba(255,255,255,.22);padding:4px 14px;border-radius:999px;font-size:18px;font-weight:700}
+.strat-float{position:absolute;top:36px;left:60px;z-index:5}
 .chip{background:var(--p100);color:var(--p700);border:2px solid var(--p200);padding:10px 24px;border-radius:999px;font-size:26px;font-weight:800;white-space:nowrap}
 .s-body{flex:1;min-height:0;display:flex;flex-direction:column;gap:20px;position:relative}
 .intro{font-size:28px;font-weight:600;color:var(--muted)}
@@ -629,6 +644,8 @@ body:not(.ui-on) #controls{opacity:0;transform:translate(-50%,30px);pointer-even
 .cbtn:hover{background:var(--p200)}
 .cbtn:active{transform:scale(.92)}
 .cbtn:disabled{opacity:.35;cursor:default}
+.cbtn.prac{background:linear-gradient(135deg,#0F9E94,var(--mint));color:#fff;text-decoration:none}
+.cbtn.prac:hover{filter:brightness(1.08)}
 .cbtn.icon{background:transparent;font-size:clamp(17px,2.5vmin,28px);padding:.35em .55em}
 .cbtn.icon:hover{background:var(--p100)}
 .cbtn.clap{background:linear-gradient(135deg,#FDE68A,#FBBF24);font-size:clamp(18px,2.6vmin,30px);padding:.3em .7em}
@@ -773,6 +790,7 @@ b,strong{font-weight:900}
   <span id="counter">1 / 1</span>
   <button class="cbtn" id="btnNext">التالي →</button>
   <span class="sep"></span>
+  <a class="cbtn prac" id="btnPrac" href="practical.html" target="_blank" title="صفحة العملي للطالبات">🛠️ العملي</a>
   <button class="cbtn clap" id="btnClap" title="تصفيق (ت)">👏</button>
   <button class="cbtn icon" id="btnMute" title="الصوت">🔊</button>
   <button class="cbtn icon" id="btnFull" title="ملء الشاشة">⛶</button>
@@ -820,12 +838,12 @@ const SHAPES = {
 const SLIDES = [
 
   /* 1) الترحيب */
-  { type:'title', anim:'zoom',
+  { strategy:'التهيئة الحافزة', type:'title', anim:'zoom',
     code:'print("هيا نرسم مع السلحفاة 🐢")',
     output:'هيا نرسم مع السلحفاة 🐢' },
 
   /* 3) مراجعة الدرس السابق */
-  { type:'cards', chip:'🔁 مراجعة سابقة', title:'تذكّرن معي… المعاملات في بايثون 🧮', anim:'slide', cols:3,
+  { strategy:'البطاقات الخاطفة', type:'cards', chip:'🔁 مراجعة سابقة', title:'تذكّرن معي… المعاملات في بايثون 🧮', anim:'slide', cols:3,
     lead:'<div class="intro">اقلبي البطاقة بعد الإجابة 🔄</div>',
     cards:[
       { front:'<div class="fe ltr">**</div>ما معنى هذا المعامل؟', back:'الأس<small class="ltr">x ** 2</small>' },
@@ -838,7 +856,7 @@ const SLIDES = [
     note:'💡 استخدمنا البرمجة للحساب… واليوم سنستخدمها <b>للرسم</b>! 🎨' },
 
   /* 4) الأهداف */
-  { type:'list', chip:'🎯 الأهداف', title:'أهداف درس اليوم', anim:'fade',
+  { strategy:'قائمة التحقّق', type:'list', chip:'🎯 الأهداف', title:'أهداف درس اليوم', anim:'fade',
     intro:'في نهاية الدرس ستكونين قادرة على أن… <b>(اضغطي على الهدف عند تحقّقه ✔)</b>',
     items:[
       { icon:'📦', text:'تتعرّفي على النماذج البرمجية (Modules) ونموذج السلحفاة turtle.' },
@@ -848,24 +866,25 @@ const SLIDES = [
     ] },
 
   /* 5) التمهيد */
-  { type:'turtleIntro', chip:'🤔 ماذا تتوقعين؟', title:'تمهيد: السلحفاة الرسّامة', anim:'zoom',
+  { strategy:'توقّع – لاحظ – فسّر', type:'turtleIntro', chip:'🤔 ماذا تتوقعين؟', title:'تمهيد: السلحفاة الرسّامة', anim:'zoom',
     question:'سلحفاة تمسك <b>قلمًا</b> وترسم خطًا أينما مشت… ماذا سترسم بهذه الأوامر؟',
     steps:4, move:100, turn:90,
     answer:'🟩 رسمت <b>مربعًا</b>! السلحفاة ترسم خطًا أثناء حركتها.',
+    video:'media/intro-video.mp4', voice:'media/intro-voice.mp3',
     bridge:'اليوم سنبرمج <b>سلحفاة افتراضية (Virtual Turtle)</b> بلغة بايثون لترسم لنا أشكالًا رائعة 🎨' },
 
   /* 6) النماذج البرمجية */
-  { type:'concept', chip:'📦 مفهوم جديد', title:'النماذج البرمجية ونموذج السلحفاة', anim:'zoom' },
+  { strategy:'العرض التفاعلي', type:'concept', chip:'📦 مفهوم جديد', title:'النماذج البرمجية ونموذج السلحفاة', anim:'zoom' },
 
   /* 7) أول سلحفاة */
-  { type:'turtle', chip:'▶ هيّا نبرمج', title:'أول سلحفاة 🐢', anim:'zoom',
+  { strategy:'التعلّم بالممارسة', type:'turtle', chip:'▶ هيّا نبرمج', title:'أول سلحفاة 🐢', anim:'zoom',
     task:'شغّلي الكود ▶ ستظهر نافذة في منتصفها <b>سهم</b> = السلحفاة في الموضع <span class="ltr">(0 , 0)</span>',
     file:'first.py', lineDelay:1000,
     code:`from turtle import*
 miniTurtle=Turtle()` },
 
   /* 8) شكل السلحفاة */
-  { type:'turtle', chip:'🎨 شكل السلحفاة', title:'شكل السلحفاة ولونها وحجمها', anim:'slide',
+  { strategy:'التجريب والاستكشاف', type:'turtle', chip:'🎨 شكل السلحفاة', title:'شكل السلحفاة ولونها وحجمها', anim:'slide',
     task:'<span class="ltr">shape()</span> الشكل • <span class="ltr">color()</span> اللون • <span class="ltr">shapesize()</span> الحجم — ✏️ اضغطي «عدّلي الكود» وجرّبي الأشكال: <span class="ltr">arrow  circle  square  triangle  turtle  classic</span> والألوان: <span class="ltr">red  blue  purple</span>',
     file:'shape.py', lineDelay:1000,
     code:`from turtle import*
@@ -875,7 +894,7 @@ miniTurtle.color("green")
 miniTurtle.shapesize(2)` },
 
   /* 9) دوال الرسم */
-  { type:'funcs', chip:'🧰 دوال مفيدة للرسم', title:'الدوال المستخدمة في الرسم', anim:'zoom',
+  { strategy:'النمذجة (العرض العملي)', type:'funcs', chip:'🧰 دوال مفيدة للرسم', title:'الدوال المستخدمة في الرسم', anim:'zoom',
     intro:'يقدّم <b>نموذج السلحفاة (Turtle Module)</b> العديد من الدوال الجاهزة للرسم — اضغطي على أي دالة لمشاهدتها مرة أخرى 👆',
     items:[
       { fn:'forward()',   demo:'fwd',  cat:'move', text:'تحريك السلحفاة <b>للأمام</b> بالمقدار المحدد.' },
@@ -890,7 +909,7 @@ miniTurtle.shapesize(2)` },
     ] },
 
   /* 10) رسم خط */
-  { type:'turtle', chip:'✏️ رسم خط', title:'رسم خط', anim:'slide',
+  { strategy:'النمذجة البرمجية', type:'turtle', chip:'✏️ رسم خط', title:'رسم خط', anim:'slide',
     task:'<span class="ltr">forward(70)</span>: التحرك في الاتجاه الذي تقابله السلحفاة لمسافة <b>70 بكسل</b>',
     file:'line.py', lineDelay:800, step:1.2,
     code:`from turtle import*
@@ -901,7 +920,7 @@ miniTurtle.shapesize(2)
 miniTurtle.forward(70)` },
 
   /* 11) رسم مربع */
-  { type:'turtle', chip:'🟩 رسم مربع', title:'رسم مربع', anim:'zoom',
+  { strategy:'التعلّم المتدرّج (السقالات)', type:'turtle', chip:'🟩 رسم مربع', title:'رسم مربع', anim:'zoom',
     task:'لرسم مربع نُدوّر السلحفاة، ونضبط <b>درجات الدوران</b> بالقيمة التي نضعها داخل القوسين: <span class="ltr">left(90)</span>',
     file:'square.py', lineDelay:700, step:1.5, turnStep:4,
     code:`from turtle import*
@@ -918,7 +937,7 @@ miniTurtle.left(90)
 miniTurtle.forward(70)` },
 
   /* 12) سؤال المثلث */
-  { type:'mathLink', chip:'📐 ربط بالرياضيات', title:'ربط بالرياضيات: زاوية دوران السلحفاة', anim:'zoom',
+  { strategy:'التكامل مع الرياضيات', type:'mathLink', chip:'📐 ربط بالرياضيات', title:'ربط بالرياضيات: زاوية دوران السلحفاة', anim:'zoom',
     question:'تعلّمنا في الرياضيات أن زوايا المثلث متطابق الأضلاع متساوية… فكم درجة تدور السلحفاة عند كل رأس؟',
     options:['60 درجة','90 درجة','120 درجة','180 درجة'], answer:2,
     steps:[ 'مجموع زوايا المثلث = <b>180°</b> ← كل زاوية داخلية = 180 ÷ 3 = <b>60°</b>',
@@ -927,7 +946,7 @@ miniTurtle.forward(70)` },
             'تحقّق: مجموع الدورانات دورة كاملة 360° ← 360 ÷ 3 = <b class="m">120°</b>' ] },
 
   /* 13) رسم مثلث */
-  { type:'turtle', chip:'🔺 رسم مثلث', title:'رسم مثلث متطابق الأضلاع', anim:'slide',
+  { strategy:'التعلّم بالاكتشاف', type:'turtle', chip:'🔺 رسم مثلث', title:'رسم مثلث متطابق الأضلاع', anim:'slide',
     task:'لرسم مثلث متطابق الأضلاع تحتاج السلحفاة إلى الدوران <b>120 درجة</b>: <span class="ltr">left(120)</span>',
     file:'triangle.py', lineDelay:700, step:1.5, turnStep:4,
     code:`from turtle import*
@@ -942,7 +961,7 @@ miniTurtle.left(120)
 miniTurtle.forward(100)` },
 
   /* 14) رسم دائرة */
-  { type:'turtle', chip:'⭕ رسم دائرة', title:'رسم دائرة', anim:'zoom',
+  { strategy:'التجريب والاستكشاف', type:'turtle', chip:'⭕ رسم دائرة', title:'رسم دائرة', anim:'zoom',
     task:'لرسم دائرة نحدد <b>نصف القطر</b> داخل القوسين: <span class="ltr">circle(50)</span> — جرّبي تغييره إلى 100 ✏️',
     file:'circle.py', lineDelay:700, circStep:2,
     code:`from turtle import*
@@ -953,7 +972,7 @@ miniTurtle.shapesize(2)
 miniTurtle.circle(50)` },
 
   /* 🧠 سؤال مهارات عليا */
-  { type:'tps', chip:'🧠 سؤال مهارات عليا', title:'تحدٍّ: كيف نرسم خلية النحل؟ 🐝', anim:'zoom', icon:'🐝',
+  { strategy:'فكّر – زاوج – شارك', type:'tps', chip:'🧠 سؤال مهارات عليا', title:'تحدٍّ: كيف نرسم خلية النحل؟ 🐝', anim:'zoom', icon:'🐝',
     task:'خلية النحل على شكل <b>سداسي منتظم</b> (6 أضلاع متساوية). اعتمادًا على ما تعلّمتِه في المربع والمثلث: <b>استنتجي</b> زاوية الدوران وعدد التكرارات، ثم اكتبي الأوامر.',
     phases:[ {emoji:'🤔', name:'فكّري', desc:'وحدكِ: ما العلاقة بين عدد الأضلاع والزاوية؟', seconds:60},
              {emoji:'👭', name:'زاوجي', desc:'قارني إجابتكِ مع زميلتكِ', seconds:60},
@@ -961,7 +980,7 @@ miniTurtle.circle(50)` },
     answerTitle:'🧠 الحل المقترح',
     answer:[ 'المربع: 360 ÷ 4 = 90 درجة • المثلث: 360 ÷ 3 = 120 درجة', 'إذن السداسي: 360 ÷ 6 = <b>60 درجة</b>', 'نكرر <span class="ltr">forward(80)</span> ثم <span class="ltr">left(60)</span> <b>6 مرات</b>' ] },
 
-  { type:'turtle', chip:'🧠 تحقّقي من إجابتكِ', title:'خلية النحل: سداسي منتظم 🐝', anim:'slide',
+  { strategy:'التحقّق من الفرضيات', type:'turtle', chip:'🧠 تحقّقي من إجابتكِ', title:'خلية النحل: سداسي منتظم 🐝', anim:'slide',
     task:'شغّلي الكود ▶ لتتأكدي من استنتاجكِ: 6 أضلاع والدوران <b>60 درجة</b> في كل مرة',
     file:'hexagon.py', lineDelay:400,
     code:`from turtle import*
@@ -982,7 +1001,7 @@ t.forward(80)
 t.left(60)` },
 
   /* 15) كتابة نص */
-  { type:'turtle', chip:'🔤 كتابة نص', title:'كتابة نص على الشاشة', anim:'slide',
+  { strategy:'النمذجة البرمجية', type:'turtle', chip:'🔤 كتابة نص', title:'كتابة نص على الشاشة', anim:'slide',
     task:'<span class="ltr">pencolor()</span> لتغيير لون النص • <span class="ltr">align</span> للمحاذاة: left / right / center',
     file:'text.py',
     code:`from turtle import*
@@ -996,7 +1015,7 @@ miniTurtle.pencolor("blue")
 miniTurtle.write("هذا خط", align="center", font=("calibri", 12))` },
 
   /* 16) جرّبي بنفسك: المستطيل */
-  { type:'turtle', chip:'✏️ جرّبي بنفسك', title:'اجعلي السلحفاة ترسم مستطيلًا', anim:'zoom',
+  { strategy:'حل المشكلات', type:'turtle', chip:'✏️ جرّبي بنفسك', title:'اجعلي السلحفاة ترسم مستطيلًا', anim:'zoom',
     task:'اضغطي <b>✏️ عدّلي الكود</b> وأكملي الأوامر لترسم السلحفاة مستطيلًا، ثم شغّليه ▶<br>💡 يمكنكِ استخدام <span class="ltr">turtle.reset()</span> لحذف ما رسمته السلحفاة حتى الآن',
     file:'rectangle.py',
     code:`from turtle import*
@@ -1008,7 +1027,7 @@ t.forward(100)
 # أكملي بقية المستطيل ✏️` },
 
   /* 17) جرّبي بنفسك: مربع ونص */
-  { type:'turtle', chip:'✏️ جرّبي بنفسك', title:'مربع والنص بداخله', anim:'slide',
+  { strategy:'التطبيق المستقل', type:'turtle', chip:'✏️ جرّبي بنفسك', title:'مربع والنص بداخله', anim:'slide',
     task:'استخدمي الأوامر البرمجية الصحيحة لإنشاء <b>مربع</b> والنص الذي بداخله «هذا مربع» ✏️',
     file:'square_text.py',
     code:`from turtle import*
@@ -1026,7 +1045,7 @@ t.pencolor("blue")
 t.write("هذا مربع", align="left", font=("calibri", 12))` },
 
   /* 📝 تقويم تكويني */
-  { type:'quiz', chip:'📝 تقويم تكويني', title:'نتأكّد من فهمنا 🔎', anim:'zoom',
+  { strategy:'الأسئلة التكوينية', type:'quiz', chip:'📝 تقويم تكويني', title:'نتأكّد من فهمنا 🔎', anim:'zoom',
     questions:[
       { q:'أي أمر يجعل السلحفاة <b>تتحرك دون أن ترسم</b>؟',
         options:['<span class="ltr">pendown()</span>','<span class="ltr">penup()</span>','<span class="ltr">hideturtle()</span>','<span class="ltr">forward()</span>'], answer:1,
@@ -1040,7 +1059,7 @@ t.write("هذا مربع", align="left", font=("calibri", 12))` },
     ] },
 
   /* 19) تدريب 1 */
-  { type:'match', chip:'🔗 تدريب 1', title:'صِلي الأمر بالشرح المناسب', anim:'slide',
+  { strategy:'التوصيل (المزاوجة)', type:'match', chip:'🔗 تدريب 1', title:'صِلي الأمر بالشرح المناسب', anim:'slide',
     intro:'اضغطي على <b>الأمر</b> ثم على <b>الشرح</b> المناسب له لتوصيلهما ✏️',
     pairs:[
       { cmd:'miniTurtle.pensize(4)',     desc:'يحدد حجم القلم للرسم.' },
@@ -1053,7 +1072,7 @@ t.write("هذا مربع", align="left", font=("calibri", 12))` },
     order:[1, 3, 2, 0, 5, 4] },
 
   /* 🇸🇦 ربط بالوطن */
-  { type:'turtle', chip:'🇸🇦 ربط بالوطن', title:'نرسم لوحة لوطننا 💚', anim:'zoom',
+  { strategy:'ربط التعلّم بالحياة والقيم', type:'turtle', chip:'🇸🇦 ربط بالوطن', title:'نرسم لوحة لوطننا 💚', anim:'zoom',
     task:'📜 <b>المادة 34</b> من النظام الأساسي للحكم: «الدفاع عن العقيدة الإسلامية، والمجتمع، والوطن، <b>واجب على كل مواطن</b>» 💚 — لنعبّر عن حبّنا لوطننا بما تعلّمناه (مستطيل + تعبئة + نص + خط)',
     file:'watani.py', lineDelay:250,
     code:`from turtle import*
@@ -1085,7 +1104,7 @@ t.forward(260)
 t.hideturtle()` },
 
   /* 🏁 تقويم ختامي */
-  { type:'quiz', chip:'🏁 تقويم ختامي', title:'التقويم الختامي 🏆', anim:'slide',
+  { strategy:'التعلّم باللعب (المسابقة)', type:'quiz', chip:'🏁 تقويم ختامي', title:'التقويم الختامي 🏆', anim:'slide',
     questions:[
       { q:'لاستيراد نموذج السلحفاة نكتب:',
         options:['<span class="ltr">import python</span>','<span class="ltr">from turtle import*</span>','<span class="ltr">turtle.start()</span>','<span class="ltr">print(turtle)</span>'], answer:1,
@@ -1108,13 +1127,13 @@ t.hideturtle()` },
     ] },
 
   /* 24) التقييم الفوري */
-  { type:'rating', chip:'⚡ التقييم الفوري', title:'كيف كان فهمكِ اليوم؟', anim:'slide',
+  { strategy:'تذكرة الخروج', type:'rating', chip:'⚡ التقييم الفوري', title:'كيف كان فهمكِ اليوم؟', anim:'slide',
     options:[ {emoji:'😍', label:'فهمتُ تمامًا'}, {emoji:'🙂', label:'فهمتُ أغلبه'}, {emoji:'🤔', label:'أحتاج مساعدة'} ],
     exitQ:'🎟️ تذكرة الخروج: ما الأوامر التي تجعل السلحفاة ترسم مربعًا طول ضلعه 50؟',
     exitA:'<span class="ltr">forward(50)</span> ثم <span class="ltr">left(90)</span><br>ونكرّرهما 4 مرات 🟩' },
 
   /* 25) الختام */
-  { type:'end', anim:'zoom',
+  { strategy:'التعزيز الإيجابي', type:'end', anim:'zoom',
     code:'print("أنتنّ مبرمجات ورسّامات 🎨💜")',
     output:'أنتنّ مبرمجات ورسّامات 🎨💜',
     heading:'أحسنتنّ يا مبرمجات! 🌟',
@@ -1627,7 +1646,7 @@ const RENDER = {
   },
 
   /* ---------- 🐢 تمهيد: سلحفاة ترسم أمام الطالبات ---------- */
-  turtleIntro(b, c) {
+  turtleIntro(b, c, el) {
     const N = c.steps || 4, S = 210;            // S = طول الضلع على اللوحة
     let rows = '';
     for (let k = 0; k < N; k++) rows += `<span class="ti-n">${k + 1}</span>
@@ -1638,7 +1657,7 @@ const RENDER = {
         <div class="ti-q rv">${c.question}</div>
         <div class="ti-prog rv"><div class="ti-prog-h"><i></i><i></i><i></i><span>🐢 أوامر السلحفاة</span></div>
           <div class="ti-grid">${rows}</div></div>
-        <div class="ti-btns rv js-btns"><button class="btn btn-primary big js-play">▶ شغّلي السلحفاة</button></div>
+        <div class="ti-btns rv js-btns"><button class="btn btn-primary big js-play">▶ شغّلي السلحفاة</button>${c.video ? '<button class="btn btn-vid big js-vid">🎬 شاهدي الفيديو</button>' : ''}</div>
         <div class="ti-ans js-ans"><div class="key-idea">${c.answer}</div><div class="bridge-q">${c.bridge}</div></div>
       </div>
       <div class="ti-board rv">
@@ -1674,6 +1693,26 @@ const RENDER = {
     const root = $('.ti', b), tG = $('.js-t', b), trail = $('.js-trail', b), fill = $('.js-fill', b),
           cmds = $$('.js-c', b), dots = $$('.js-steps i', b), ans = $('.js-ans', b),
           play = $('.js-play', b), btns = $('.js-btns', b), again = $('.js-again', b);
+    /* 🎬 فيديو التمهيد: فيديو صامت + تعليق صوتي يعملان معًا */
+    let vidOv = null;
+    if (c.video) {
+      vidOv = h('div', 'vid-ov', `<div class="vid-card"><button class="vid-x" title="إغلاق">✕</button>
+        <video src="${c.video}" playsinline muted preload="auto"></video>
+        ${c.voice ? `<audio src="${c.voice}" preload="auto"></audio>` : ''}
+        <div class="vid-bar"><button class="btn btn-primary js-vp">⏸ إيقاف</button><button class="btn btn-ghost js-vr">↺ من البداية</button></div></div>`);
+      el.append(vidOv);
+      const v = $('video', vidOv), a = $('audio', vidOv), vp = $('.js-vp', vidOv);
+      const setBtn = () => vp.textContent = v.paused ? '▶ تشغيل' : '⏸ إيقاف';
+      const playAll = () => { v.play(); if (a) a.play(); setBtn(); };
+      const pauseAll = () => { v.pause(); if (a) a.pause(); setBtn(); };
+      const restart = () => { v.currentTime = 0; if (a) a.currentTime = 0; playAll(); };
+      vidOv.closeVid = () => { pauseAll(); vidOv.classList.remove('show'); };
+      $('.js-vid', b).onclick = () => { vidOv.classList.add('show'); restart(); };
+      vp.onclick = () => v.paused ? playAll() : pauseAll();
+      $('.js-vr', vidOv).onclick = restart;
+      $('.vid-x', vidOv).onclick = vidOv.closeVid;
+      v.onended = setBtn;
+    }
     const start = { x: -S / 2, y: S / 2 };
     let T, pts, run = 0;
     const place = () => tG.setAttribute('transform', `translate(${T.x} ${T.y}) rotate(${-T.h})`);
@@ -1713,7 +1752,7 @@ const RENDER = {
     play.onclick = go;
     again.onclick = () => { reset(); go(); };
     reset();
-    return { onEnter: reset, onLeave: () => { run++; } };
+    return { onEnter: reset, onLeave: () => { run++; if (vidOv) vidOv.closeVid(); } };
   },
 
   /* ---------- ماذا تتوقعين ---------- */
@@ -2259,7 +2298,9 @@ STU.load();
 const slides = SLIDES.map((cfg, i) => {
   const el = h('section', `slide anim-${cfg.anim || 'fade'} t-${cfg.type}`);
   if (cfg.title && cfg.type !== 'title' && cfg.type !== 'end') {
-    el.append(h('header', 's-head rv', `<div class="ttl"><span class="cmt"># ${String(i + 1).padStart(2, '0')}</span><h2>${cfg.title}</h2></div>${cfg.chip ? `<div class="chip">${cfg.chip}</div>` : ''}`));
+    el.append(h('header', 's-head rv', `<div class="ttl"><span class="cmt"># ${String(i + 1).padStart(2, '0')}</span><h2>${cfg.title}</h2></div><div class="tags">${cfg.chip ? `<div class="chip">${cfg.chip}</div>` : ''}${cfg.strategy ? `<div class="strat"><small>🧩 الاستراتيجية</small>${cfg.strategy}</div>` : ''}</div>`));
+  } else if (cfg.strategy) {
+    el.append(h('div', 'strat strat-float rv', `<small>🧩 الاستراتيجية</small>${cfg.strategy}`));
   }
   const body = h('div', 's-body'); el.append(body);
   let api = {};
